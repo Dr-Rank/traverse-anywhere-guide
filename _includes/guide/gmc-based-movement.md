@@ -6,15 +6,30 @@ Add a **Traversable** component to the platform Blueprint. Attach the visible me
 
 ### Relative for a replicated platform
 
-1. Use a platform Actor with a **Movable** collision root. Enable **Replicates** and **Replicate Movement** on the platform Blueprint itself, and drive the platform transform on the server.
+1. Use a platform Actor with a **Movable** collision root. Enable **Replicates** and **Replicate Movement** on the platform Blueprint itself, and drive the platform transform on the server. A platform that is made Movable or starts replicating at runtime also works, as long as it does so before a pawn climbs it.
 2. Set the pawn's **Source** to **Relative**. The server validates attachment and GMC synchronizes the pawn relative to the base.
 3. **If the platform's root is a plain Scene component** rather than its collision, turn off **Use Attach Parent As Base** under **Based Movement → Relative** on the pawn's GMC Organic Movement component. With it on (GMC's default), GMC takes the outermost attach parent as the base, finds no collision there and never bases the pawn, so the pawn stays behind while the platform moves away. With it off, the base is the component the pawn stands on, such as the platform mesh or a generated traversal proxy.
-4. Start with a platform that translates slowly without rotating through the boarding point. A stationary boarding phase gives you a useful control if your route produces corrections. Test turns, tilts and faster routes separately. A deliberate walk-off can still cause a small correction when GMC releases the base.
+4. Start with a platform that translates slowly without rotating through the boarding point. A stationary boarding phase gives you a useful control if your route produces corrections. Test turns, tilts and faster routes separately.
+
+After a climb, Traverse Anywhere also handles running or dropping off the platform's edge: the owning client releases the base and the server accepts the same release, so the pawn leaves without a correction. Boarding or leaving a platform by walking, with no climb involved, uses GMC's own base change, which GMC does not predict in Relative mode. Expect a small correction there.
 
 ### Velocity for a predictable platform
 
-1. Start with **GMC Rollback Platform**, or duplicate **BP_MovingPlatform_BasedMovementDemo** from the GMCv2 Based Movement Demo. Use the same start transform, linear velocity and move duration on the host and clients.
-2. Set the pawn's **Source** to **Velocity**. The rollback platform needs a route it can reproduce from GMC's synchronized clock during prediction and replay. For a server-driven route that changes with gameplay, start with Relative.
+A **GMC Rollback Platform** is moved by GMC itself rather than by Unreal's actor replication. Every machine computes its position from GMC's synchronized clock, so the client can predict the ride and replay it exactly. Use it for a platform with a fixed back-and-forth route. For a server-driven route that changes with gameplay, start with Relative.
+
+### Set up a GMC rollback platform for climbing
+
+1. Run **Prepare GMC level services** on the level, so it has an **Aggregator** and a **World Time Replicator**. The rollback platform registers with the Aggregator and moves by the World Time Replicator's synchronized clock.
+2. Create a Blueprint whose parent class is **GMC Rollback Platform**, or duplicate **BP_MovingPlatform_BasedMovementDemo** from the GMCv2 Based Movement Demo.
+3. Give it a **Movable** primitive as its root, such as the platform's Static Mesh or a Box. GMC bases the pawn on this root and reads the platform's velocity from the actor, so the root must be a primitive component, not a plain Scene component.
+4. Put the climbable part under that root: the obstacle mesh and its blocking collision, plus a **Traversable** component, all set to Movable. You can also attach an existing traversable Blueprint to the platform (**Keep World** transform). Prepare its collision as for any obstacle. [Make an object traversable]({{ '/#make-an-object-traversable' | relative_url }}).
+5. Set the route in the Blueprint's **Movement** defaults:
+   - **Linear Velocity**: direction and speed in cm/s. GMC's default is 200 cm/s along X.
+   - **Linear Move Duration**: how long it moves before reversing, in seconds.
+   - **Angular Velocity**: GMC's default spins the platform at 20°/s around Z. Set it to zero for a platform that should only slide.
+6. Place the platform in the level. A level-placed platform has the same name on the host and every client, which GMC needs to refer to it over the network. You do not need to tick **Replicates** or **Replicate Movement** for it. If you spawn it at runtime instead, spawn it on every machine with the same fixed name and mark it as a net startup actor (**bNetStartup**). Otherwise GMC cannot identify it, and the owning client is corrected repeatedly.
+7. On the pawn's GMC Organic Movement component, set **Based Movement → Source** to **Velocity**. Leave **Use Attach Parent As Base** on (the default), so the base is the platform's root.
+8. Test with the steps below. A rollback platform follows its route from the start of play, so give it a route that is safe to board at any point.
 
 **Mixing modes in one level.** The source belongs to the pawn and applies before GMC finds a base. Use separate approach areas and switch the pawn's source early enough for the change to reach the client before it can climb. Use rollback platforms in Velocity areas. [GMCv2 Based Movement manual](https://grimtec.net/gmcv2-documentation-manual-based-movement/).
 
@@ -22,4 +37,4 @@ Add a **Traversable** component to the platform Blueprint. Attach the visible me
 
 Run a listen server with two clients. Have each client climb while the other watches, then repeat with simulated lag and packet loss. Check the owner, host and observer views. During the climb, watch the hands against the moving ledge. At the top, check that the pawn stays grounded, rides with the platform and avoids a landing animation, and that the feet stay planted on the platform as it moves, with the knees bending forwards. Walk off deliberately to confirm that a real drop still lands normally.
 
-The tested setup used a 2.5 m climb, a platform moving sideways at 25 cm/s, 100 ms simulated lag and 1% packet loss. Both sources finished grounded on all three views and preserved the landing on a real drop. The two Relative owners attached without a position correction, and neither mode logged a replay burst in that run. Use the same setup as a reference when testing your own platform, especially if it moves faster or rotates.
+The tested setup used a platform moving sideways at 25 cm/s and reversing every 2.4 s, 100 ms simulated lag and 1% packet loss. With **Relative**, the first-person pawn with a UE5 mannequin body and with a MetaHuman body ran a 1.25 m mantle and a 2.5 m climb at walk and run. Each either stopped on top or carried on across the platform, which at run speed took it off the far edge. Every case finished grounded on the owner, host and observer views with no position correction. With **Velocity**, a GMC rollback platform on the same route carried a mantling pawn with no correction. Use the same setup as a reference when testing your own platform, especially if it moves faster or rotates.
