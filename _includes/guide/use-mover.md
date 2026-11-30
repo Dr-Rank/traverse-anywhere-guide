@@ -29,6 +29,8 @@ Save before changing project-wide physics settings. If a row stays blocked after
 
 **NP fixed tick rate:** Network Prediction's fixed tick rate should divide 1000 exactly (for example 50, 100 or 125 Hz). Other rates run every Network Prediction simulation slightly slow; 60 Hz runs 4% slow. The row reports the actual slowdown and offers the change.
 
+The same row also recommends **Fixed Tick Smoothing** (Project Settings > Network Prediction). Without it, the server's and the owning player's pawns are drawn on whole fixed steps: at 50 Hz on a 60 Hz screen the whole body moves 0 or 2 steps a frame, which reads as a judder during a climb. With it, Mover draws the mesh between the last two steps and Traverse Anywhere plays the traversal at that same moment, so pose and mesh move together on every frame. Apply keeps an exact rate, sets 50 Hz otherwise, and leaves every other Network Prediction setting as it was.
+
 ## Test in your game
 
 Check approach, traversal and stopping at the frame rates you expect players to use. Test other players' views as well as the owning player. A custom Chaos pawn may need its braking tuned for a comfortable stop.
