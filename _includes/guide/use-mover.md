@@ -42,3 +42,14 @@ On remote Chaos pawns, the displayed mesh follows the traversal path and blends 
 ## Spectators on Network Prediction Mover
 
 For NP multiplayer spectators, use **ATraversalGaspNPSpectatorPawn**. Network Prediction needs a suitable locally controlled NP pawn to correct remote players, so test spectator views as well as active players.
+
+## Moving platforms on Mover
+
+A traversal onto a moving platform is played in the platform's frame on both Mover backends: the climb follows the platform while it plays, and the pawn rides it afterwards. Give the platform a **Traversable** component and make its blocking collision **Movable**.
+
+- **Network Prediction Mover:** during the climb, the pawn is based on the platform with Mover's own based movement, so client and server compare positions relative to the platform. A client whose copy of the platform lags the server's is not corrected for that lag.
+- **Chaos Mover:** the climb follows the platform's pose, which the game thread publishes for the physics thread every frame.
+
+Watching clients show a remote pawn where Mover's interpolation puts it. This is the same while the pawn just rides the platform, so a platform replicated separately from the pawn can look offset from it at high speed.
+
+**Fast platforms on Chaos Mover:** riding a platform that is moved on the game thread and replicated as ordinary actor movement desyncs Chaos prediction at high speed, whether or not the pawn traverses. For fast platforms on Chaos, move the platform inside Chaos's networked physics.
