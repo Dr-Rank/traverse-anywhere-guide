@@ -40,6 +40,8 @@ Use a simple block in a clear level. Try walking, running and sprinting approach
 | --- | --- |
 | Slide does not start or ends in the wrong stance | Check the slide type you expect (requested, automatic or flat), slope and speed, crouch input and the slide animation states. Compare owner and remote views. |
 | Ragdoll or get-up fails | Check the physics asset, Physics Control, recovery animations, pose history and animation-state wiring. Players get up with the get-up input once still. |
+| A fix from an update does not appear on a generated pawn | Setup never overwrites an installed library. [Regenerate the pawn](#create-a-character-with-full-animations): delete its one FullAnimation folder and run setup again. |
+| GMC: a client that hung for a long time is frozen on the server, then corrected far back | GMC's own behaviour after a long client stall (also seen in GMCLocomotion); the server discards the client's moves until its clock catches up. It does not happen on the other backends. |
 | Hits do nothing | **Add Hit Impulse** and **Trigger Ragdoll** only work on the server. Call them from server-side damage code. |
 | A paired action is refused | Check both participants: on the ground, in front, within 2 m, not busy, and on a supported movement system. |
 | First-person view stays limited | Your own **Start Camera ... Restrictions** need matching **Stop** calls. The built-in limits release when the action ends. |

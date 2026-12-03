@@ -1,4 +1,4 @@
-**Tester edition · November 2026 · Unreal Engine 5.8**
+**Tester edition · December 2026 · Unreal Engine 5.8**
 
 This guide describes the current tester build. Everything below is in that build unless it is marked **Not in this build**. Tell us when something does not match what you see.
 
@@ -30,6 +30,7 @@ Each backend's extras pass our automated gameplay suites in the editor: slides, 
 | Item | Status |
 | --- | --- |
 | CMC slide body lean | CMC slides are animated, but do not yet lean the body into the slope the way the Mover slides do. |
+| Per-hand ledge adaptation | Traversal places the body at the ledge height where the ledge was detected; the hands are not adapted one by one. On a ledge that slopes along its length under the hands, the uphill hand sinks in and the downhill hand floats, by about 4 to 5 cm at 10 degrees and 9 cm at 20 degrees. Planned for an update after launch. |
 | Mixed-backend paired interactions | Each backend's interactions are tested with two pawns of the same backend. CMC against GMC, or Mover against CMC, is not established. |
 
 GASP assets come from your own, separately obtained Game Animation Sample project. All animation retargeting is offline.

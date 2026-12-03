@@ -20,7 +20,7 @@
 
 When you choose **GMC** in the wizard or in Full animation setup, the setup window lists each requirement in **green** (installed, enabled and loaded) or **red**, with what to do: install one copy, enable it and restart, or rebuild. A folder on disk is not enough; each plugin must be valid, enabled and loaded.
 
-**Prepare GMC level services** adds what every GMC gameplay level needs: one **Aggregator** and one **World Time Replicator** in its persistent level. Existing actors are reused, never duplicated. Read the Output Log for the actor counts, then save the level.
+**Every GMC gameplay level needs GMC's level services:** exactly one **Aggregator** and one **World Time Replicator** in its persistent level. The World Time Replicator keeps each client's clock in step with the server; the Aggregator ticks and finds GMC's actors efficiently. With a gameplay level open, **Check GMC level services** counts them and **Prepare GMC level services** adds whichever is missing. Existing actors are kept, and duplicates are reported rather than removed. Read the Output Log for the counts, then save the level. Traverse Anywhere's GMC game mode also spawns a World Time Replicator at runtime when a level has none, but it cannot add the Aggregator, so place both.
 
 ## Set up the pawn
 

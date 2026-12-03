@@ -15,6 +15,6 @@ You do not need to build these pieces by hand when setup can apply them. This is
 | Foot clearance against obstacles | Helps keep the legs clear of supported obstacle collision. |
 | GASP level blocks | Adds the Traversable component to recognised Game Animation Sample level-block Blueprints already in your project. |
 
-Movement-specific rows appear only for the backend that needs them: physics and startup rows for Chaos Mover, a fixed-tick-rate row for Network Prediction Mover, and prerequisite rows for GMC. See [Use Mover](#use-mover) and [GMC setup](#prepare-a-gmc-project).
+Movement-specific rows appear only for the backend that needs them: physics and startup rows for Chaos Mover, a Network Prediction settings row for Network Prediction Mover, and prerequisite rows for GMC. See [Use Mover](#use-mover) and [GMC setup](#prepare-a-gmc-project).
 
 A row gives manual guidance (**Info**) when your Blueprint differs from what setup can change automatically, and **Needs attention** when something else must happen first. Its text always says what.

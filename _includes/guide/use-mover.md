@@ -27,15 +27,23 @@ Save before changing project-wide physics settings. If a row stays blocked after
 
 ## Network Prediction Mover rows
 
-**NP fixed tick rate:** Network Prediction's fixed tick rate should divide 1000 exactly (for example 50, 100 or 125 Hz). Other rates run every Network Prediction simulation slightly slow; 60 Hz runs 4% slow. The row reports the actual slowdown and offers the change.
+**Network Prediction settings:** setup gives the project the Network Prediction settings the Game Animation Sample ships with: **Independent** ticking, with other players' pawns **Interpolated**. With the engine's default forward-predicted pawns, in a two-player test at 150 ms lag and 3% packet loss, the other player's pawn jumped 1 to 2.3 m whenever it started to move and was rolled back at the start of every paired interaction; with GASP's settings neither happens.
 
-The same row also recommends **Fixed Tick Smoothing** (Project Settings > Network Prediction). Without it, the server's and the owning player's pawns are drawn on whole fixed steps: at 50 Hz on a 60 Hz screen the whole body moves 0 or 2 steps a frame, which reads as a judder during a climb. With it, Mover draws the mesh between the last two steps and Traverse Anywhere plays the traversal at that same moment, so pose and mesh move together on every frame. Apply keeps an exact rate, sets 50 Hz otherwise, and leaves every other Network Prediction setting as it was.
+These settings are **project-wide**: every Network Prediction simulation in the project uses them. Apply changes only Preferred Ticking Policy and Simulated Proxy Network LOD, keeps every other Network Prediction setting, and takes effect from the next Play. Undo cannot revert it: set the two values back in **Project Settings > Network Prediction**. Chaos Mover does not use Network Prediction and never shows this row.
 
 ## Test in your game
 
 Check approach, traversal and stopping at the frame rates you expect players to use. Test other players' views as well as the owning player. A custom Chaos pawn may need its braking tuned for a comfortable stop.
 
 On remote Chaos pawns, the displayed mesh follows the traversal path and blends back to the corrected capsule. Gameplay collision still uses the capsule, so keep damage, overlaps and other gameplay checks on the intended collision.
+
+## Multiplayer on Mover
+
+**Remote players on a listen server (Network Prediction Mover).** A listen server runs each remote client's moves as they arrive, so on the host's screen that player's capsule moves in uneven steps and the mesh shudders. Mover has no listen-server smoothing of its own, so Traverse Anywhere adds one: on the host, a remote player's mesh is carried on at the pawn's velocity and eased onto the capsule. Only the host's drawing changes; the simulation, the capsule and every client's view are untouched, and it stands aside while the ragdoll or an interaction owns the mesh. Console: `TraverseAnywhere.Mover.ListenServerSmoothing 0` turns it off, `.Time` (default 0.1 s) sets the easing and `.MaxDistance` (default 100 cm) the distance beyond which the mesh snaps.
+
+**Other players' pawns (Chaos Mover).** Chaos Mover normally predicts other players' pawns a round trip ahead, so such a pawn overshoots every stop (99 to 122 cm at 150 ms lag and 3% loss) and learns of each traversal late. Traverse Anywhere draws them by **Predictive Interpolation** instead, following the server's states: 0 to 5 cm past each stop in the same test, and at 15% loss. The server also sends each pawn's latest traversal by ordinary replication, so a traversal plays on watching clients even when its input was lost; every traversal's peak height matched the performer's to the centimetre. Your own pawn and every pawn on the server are unchanged. To keep Chaos Mover's own behaviour, untick **Project Settings > Plugins > Traverse Anywhere - Chaos Mover > Interpolate Other Players**.
+
+**A late traversal request (Chaos Mover).** If the packet carrying a client's traversal is lost and its reliable copy reaches the server after the frame it was made for, the server starts the traversal on arrival, after the same checks, and the client is corrected by the delay (at most about 50 cm early in the traversal at 30% loss). A request later than `TraverseAnywhere.ChaosMover.LateRequestStartMs` (default 500 ms) is cancelled and the client's traversal is undone.
 
 **Chaos press distance:** on a networked Chaos pawn, a traversal press from too far away for the pawn to brake in time is refused before braking, and the press stays a normal jump. Press closer to the obstacle.
 

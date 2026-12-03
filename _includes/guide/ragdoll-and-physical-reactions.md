@@ -8,6 +8,8 @@ Get-up animations are chosen from face-up and face-down clips using pose history
 
 On meshes with shorter arms than GASP's, such as the UE4 female mannequin, the import helps a hand that pushes on the floor reach it: the shoulder turns, then the upper body leans, then the body lowers with the knees bending, and a kneeling body bends at the hips instead, never pushing a knee into the floor. Measured on the four get-ups, Quinn and the UE4 male mannequin keep the same floor contact as GASP's own character, and so does the UE4 female in the rolls and the front get-up. In her back get-up, a hand can still sit up to about 9 cm above the floor on a few push-off frames, where it is beyond her reach. Pawns imported before this build keep their earlier get-ups until you import them again.
 
+**Elbows and knees bend one way.** Every physics asset setup generates has one-way elbows and knees, from 5 degrees past straight to 150 degrees bent. When a character's own physics asset has every body it needs but its elbows or knees can bend backwards (the UE5, UE4 and UEFN mannequins), the new pawn gets a copy with only the hinges added; your original asset is never changed. During a get-up, an elbow the animation straightens is also aimed a little inside its hinge, so a loaded pushing arm settles straight instead of bending backwards (**Cap Get Up Elbows** and **Get Up Elbow Cap Margin** on the ragdoll component). While the ragdoll holds the body, GASP's foot placement is held off, so it cannot bend the knees into the floor at the start of a get-up.
+
 **Players** get up by pressing the get-up input once they are still on the floor; **AI pawns** get up by themselves after a short delay. Both are settings on the ragdoll component.
 
 ## Hit reactions and injuries
@@ -15,6 +17,18 @@ On meshes with shorter arms than GASP's, such as the UE4 female mannequin, the i
 Physical hit reactions work **without a full knockdown**: the hit limb reacts and the pawn keeps control. Hits add up, so enough of them in a short time knock the pawn down. The injury type (Limp, Stunned, Head Face, Head Back, Body Front, Groin) changes how strongly the body follows its animation and how it recovers.
 
 Connect reactions to your damage code with **Add Hit Impulse**, or knock a pawn down directly with **Trigger Ragdoll**. Both run on the server. See the [Blueprint reference](#blueprint-reference). GASP & Traverse Anywhere does not define your game's health, damage balance or respawn rules.
+
+## On another player's screen
+
+A client animates the body locally until the ragdoll starts, then follows the server's streamed bodies. At that moment the two can be a metre apart, for example a tackle's victim on its own screen. For the first **Handover Steering Time** (0.5 s) of the ragdoll, a body is steered onto the server's instead of teleported, unless it is more than **Handover Snap Distance** (250 cm) away. The steering starts at **Handover Closing Time** (0.25 s) and eases to the normal **Steering Time** (0.08 s), so a large gap closes in small steps. After that window, bodies farther than **Snap Distance** (60 cm) are teleported. All four are settings on the ragdoll component.
+
+## On GMC
+
+GMC pawns run the same Animation Blueprint and ragdoll component as the Mover pawns, with three differences, because GMC moves the capsule itself on every move:
+
+- **Shoves, tackles and takedowns play as animation**, as GMCMotion plays them; the knockdown at the end keeps the animation's momentum. On the other backends the pair's bodies react physically.
+- **The capsule follows the body through GMCMotion's ragdoll mode.** **Capsule Catch Up Speed** (GMC extras motion adapter, default 400 cm/s) limits how fast the capsule may close a jump in its target, so the camera and other players' view stay steady. **Standing Follow Speed** (the GMC Animation Blueprint's class defaults, default 150 cm/s): a follow slower than this is predicted as standing, so standing up does not start a step.
+- **The mesh stays detached during a physical get-up** and is re-attached when the get-up hands back.
 
 ## Death ragdolls
 
