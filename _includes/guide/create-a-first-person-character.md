@@ -12,7 +12,7 @@ Your selected pawn is kept as it is; the variant is a separate child Blueprint.
 
 ## Your view and other players' view
 
-The variant has an **owner-only first-person body** and a **third-person world mesh** that other players see. The owner body copies the world mesh's evaluated animation before its own view adjustments (Copy Pose rather than shared Leader Pose buffers, so the owner rig can adjust independently) and hides its head. The source pawn and its meshes are preserved.
+The variant has an **owner-only first-person body** and a **third-person world mesh** that other players see. The owner body copies the world mesh's evaluated animation before its own view adjustments (Copy Pose rather than shared Leader Pose buffers, so the owner rig can adjust independently) and hides its head. On a MetaHuman the face and the hair, eyebrow and beard grooms are hidden from you as well; other players still see them, and you still see your own clothing. The source pawn and its meshes are preserved.
 
 ## Camera
 
