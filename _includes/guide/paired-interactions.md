@@ -25,3 +25,5 @@ Trigger an interaction from input with **Request Interaction**, or from server c
 ## Multiplayer checks
 
 Watch both characters from the server, both owning clients and a remote observer. They should agree on the pairing and animation, then settle back into normal gameplay.
+
+A takedown or tackle that ends in a knockdown starts the victim's ragdoll at most **Interaction Knockdown Max Speed** (350 cm/s, on the ragdoll component) fast, so the victim falls where the hit lands instead of sliding away.
