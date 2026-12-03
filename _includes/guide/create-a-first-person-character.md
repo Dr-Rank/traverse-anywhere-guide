@@ -20,6 +20,8 @@ A steady camera is created for the local player. It stays steady during ordinary
 
 Built-in limits keep a headless body from showing itself: the player cannot look further down than **65°** below level, and while the head is physically followed the view stays in a window around the head. Your own gameplay can use the same head follow and add its own limits with the [first-person camera functions](#first-person-camera-blueprint), which also lists the settings you can tune.
 
+**Other characters.** The view never goes inside another player's body: a tackle can end with your head against the other player, and the eye is kept **Other Character Clearance Cm** (5 cm) outside their physics bodies, returning smoothly once they move away. Turn it off with **Keep Clear Of Other Characters** on the first-person camera component.
+
 Existing crouch input is kept; a crouch binding is added only if your pawn has none.
 
 ## First-person action selection

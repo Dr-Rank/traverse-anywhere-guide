@@ -20,7 +20,7 @@ Connect reactions to your damage code with **Add Hit Impulse**, or knock a pawn 
 
 ## On another player's screen
 
-A client animates the body locally until the ragdoll starts, then follows the server's streamed bodies. At that moment the two can be a metre apart, for example a tackle's victim on its own screen. For the first **Handover Steering Time** (0.5 s) of the ragdoll, a body is steered onto the server's instead of teleported, unless it is more than **Handover Snap Distance** (250 cm) away. The steering starts at **Handover Closing Time** (0.25 s) and eases to the normal **Steering Time** (0.08 s), so a large gap closes in small steps. After that window, bodies farther than **Snap Distance** (60 cm) are teleported. All four are settings on the ragdoll component.
+A client animates the body locally until the ragdoll starts, then follows the server's streamed bodies. At that moment the two can be a metre apart, for example a tackle's victim on its own screen. For the first **Handover Steering Time** (0.5 s) of the ragdoll, a body is steered onto the server's instead of teleported, unless it is more than **Handover Snap Distance** (250 cm) away. The steering starts at **Handover Closing Time** (0.25 s) and eases to the normal **Steering Time** (0.08 s), so a large gap closes in small steps. After that window, bodies farther than **Snap Distance** (60 cm) are teleported, but only once every body has caught up at least once (at most **Handover Max Steering Time**, 2 s), and a snap always moves the whole body together, so a single limb never jumps on its own. All five are settings on the ragdoll component.
 
 ## On GMC
 
