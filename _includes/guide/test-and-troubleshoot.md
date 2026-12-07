@@ -38,6 +38,7 @@ Use a simple block in a clear level. Try walking, running and sprinting approach
 
 | **What you see** | **What to check** |
 | --- | --- |
+| Feet slide or the walk/run looks wrong at a reduced speed | Check the gait speeds against the clips (walk 165, run 375, sprint 585 cm/s for the Relaxed set). Apply speed changes on every machine that simulates the pawn, prefer percentage debuffs, and below about a third of a gait's speed switch to a slower gait. A CMC pawn from an earlier build needs setup re-run. |
 | Slide does not start or ends in the wrong stance | Check the slide type you expect (requested, automatic or flat), slope and speed, crouch input and the slide animation states. Compare owner and remote views. |
 | Ragdoll or get-up fails | Check the physics asset, Physics Control, recovery animations, pose history and animation-state wiring. Players get up with the get-up input once still. |
 | A fix from an update does not appear on a generated pawn | Setup never overwrites an installed library. [Regenerate the pawn](#create-a-character-with-full-animations): delete its one FullAnimation folder and run setup again. |

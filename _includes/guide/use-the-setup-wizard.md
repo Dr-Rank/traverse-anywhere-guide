@@ -5,7 +5,7 @@ Open **Tools > GASP & Traverse Anywhere** in the Unreal Editor. The wizard opens
 | Page | What to do |
 | --- | --- |
 | **Your pawn** | Choose **I have a pawn** to select a Blueprint you already use. The wizard reads its mesh, skeleton and movement system. Or choose **Create a new pawn from a mesh**, pick the skeletal mesh, and select CMC, Network Prediction Mover, Chaos Mover or GMC. GMC requires its own plugin. |
-| **Animation** | For an existing pawn, choose **Keep my locomotion and add traversal**, or **Full GASP motion matching** to build a separate pawn. A new pawn uses full GASP. Pick Neutral or Relaxed traversal montages separately from the locomotion style. Point the wizard to your Game Animation Sample project folder. |
+| **Animation** | For an existing pawn, choose **Keep my locomotion and add traversal**, or **Full GASP motion matching** to build a separate pawn. A new pawn uses full GASP. Pick Neutral or Relaxed traversal montages separately from the locomotion style. On CMC, full GASP uses **Relaxed GASP locomotion** by default, the same walk, run and sprint clips as the other movement systems; choose **Standard GASP locomotion** for GASP's own CMC databases. Point the wizard to your Game Animation Sample project folder. |
 | **View and extras** | Choose third or first person. Full GASP can include slide, ragdoll and get-up, physical hit reactions, and paired interactions. **First-person camera limits** appear when you choose First person. |
 | **Review your setup** | Check the movement system, animation choices, view, extras and proposed asset changes. Leave **Make GASP sample level blocks traversable** off unless you want to update the sample's obstacle Blueprints. When you're ready, choose **Set up my pawn**. |
 
@@ -41,7 +41,7 @@ You can use the same guided setup from the editor console, Python or an editor B
    TraverseAnywhere.Setup.Wizard.Preview Mesh=/Game/Characters/Hero/SKM_Hero.SKM_Hero Backend=CMC GASP="C:/Projects/GameAnimationSample"
    ```
 
-   Use your mesh asset path and Game Animation Sample project folder. For an existing pawn, use `Pawn=/Game/.../BP_MyPawn.BP_MyPawn` instead of `Mesh=…`. A new pawn uses full GASP. Adding `FullGasp` to an existing pawn's options creates a separate pawn with GASP locomotion.
+   Use your mesh asset path and Game Animation Sample project folder. For an existing pawn, use `Pawn=/Game/.../BP_MyPawn.BP_MyPawn` instead of `Mesh=…`. A new pawn uses full GASP. Adding `FullGasp` to an existing pawn's options creates a separate pawn with GASP locomotion. On CMC, add `StandardLocomotion` for GASP's standard CMC databases instead of the default Relaxed ones.
 
 2. When the preview says setup can start and you have reviewed the asset changes, run the same command with `Start` in place of `Preview`.
 3. Use `TraverseAnywhere.Setup.Wizard.Status` to check progress and `TraverseAnywhere.Setup.Wizard.Install` when the verified library is ready. Add `AutoInstall` to the start command when you want installation to occur automatically after verification.

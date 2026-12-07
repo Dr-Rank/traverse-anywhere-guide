@@ -15,6 +15,7 @@ This guide describes the current tester build. Everything below is in that build
 | Ragdoll and recovery | Active ragdoll, knockdown, physical and motion-matched get-up, and death ragdolls. |
 | Physical reactions | Physics Control hit reactions without a full knockdown, and injury-dependent strength. |
 | Paired interactions | Shove, tackle and takedown with participant coordination and return of control. |
+| In-between speeds | A gait capped between its authored speeds (a debuff, a slow zone, carried weight) keeps playing that gait's loops, with play rate and stride warping fitting the steps. CMC's full GASP pawn now uses the Relaxed locomotion clips by default; re-run setup for a CMC pawn made with an earlier build to get them. |
 | Your own animations | [Retarget your own Animation Sequences and Montages](#retarget-your-own-animations) onto another supported skeleton with the same corrections the imports use, offline. |
 | First person | An owner-only body, a steady camera that follows the head through traversal, slides, reactions, ragdoll and get-up, configurable look limits, and [Blueprint camera functions](#first-person-camera-blueprint). |
 | Multiplayer | Traversal and the extras replicate for the server, the owning player and remote observers. |
