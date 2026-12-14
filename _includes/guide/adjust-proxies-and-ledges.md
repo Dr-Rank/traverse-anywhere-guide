@@ -79,7 +79,11 @@ To take something away, untick it rather than deleting it: a deleted generated b
 
 ## Performance
 
-Proxies cost nothing per frame: they do not tick or render in a game, and a ledge search tests only the few boxes near it. Their cost is when an object spawns or streams in, and it grows with the number of proxies: a rough corrugated wall with about 270 proxies takes about 18 ms and 1.4 MB per copy to spawn, where a plain mesh takes well under 1 ms. For objects you place many times, or that stream in during play, choose **Proxy Simplify: Balanced** or **Simple** wherever the green ledge lines still look right.
+The boxes and pieces you see in the Blueprint are for editing. When you save the Blueprint, they are stored with it, and in a game each object builds them as one ledge component plus a component for each piece the pawn collides with. A cooked game never loads the editing copies.
+
+Proxies cost nothing per frame: they do not tick or render, and a ledge search tests only the few boxes near it. Measured in a cooked build with 100 copies of a rough corrugated wall (201 ledge boxes and 64 convex pieces), each copy took about 1.8 ms and 0.6 MB to spawn, and the frame time was unchanged.
+
+If you made objects with an earlier version, save their Blueprints again (or press **Rebuild proxies**) before you cook, so the game has their proxies.
 
 ## Objects placed at a different scale
 
