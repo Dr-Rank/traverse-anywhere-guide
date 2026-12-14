@@ -14,6 +14,8 @@ GASP's runtime character-retargeting workflow uses a source character to drive a
 
 Motion matching, IK and motion warping still run during gameplay; they are separate from cross-skeleton retargeting.
 
+The import lines your character's arms up with GASP's before it retargets, so a body whose reference pose holds the arms lower than GASP's (the UE4 mannequins, for example) does not end up with its arms pressed against its sides in idles and turns. The hands stay where GASP puts them.
+
 ## Create the pawn in guided setup
 
 Enable **MovieSceneAnimMixer** and **Mover** in **Edit > Plugins** before starting full GASP setup. If the wizard flags a missing plugin, enable it and restart the editor. This also applies when the animation library is already installed. See [Full GASP dependencies](#full-gasp-dependencies).
