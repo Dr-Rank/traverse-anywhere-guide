@@ -14,6 +14,8 @@ The slide keeps your approach momentum, follows the floor and feeds its slope to
 
 **CMC:** the Game Animation Sample's own CMC character has no working slide. GASP & Traverse Anywhere adds native CMC slide movement and the selection rules for the slide animations, so all three slides work on CMC. CMC slides do not yet lean the body into the slope the way the Mover slides do.
 
+**GMC:** the automatic steep-slope slide does not start on a traversable object's pawn collision, so a pawn that mantles onto a rounded sandbag or rock top walks off it rather than sliding sideways. A requested slide still works there. To let the automatic slide start on traversable objects too, turn off **No Auto Slope Slide On Traversables** on the pawn's Traversal GMC Movement component.
+
 Slide thresholds, steering, braking and exit conditions are tuned per backend. Stopping distances differ between CMC, GMC, Network Prediction Mover and Chaos Mover.
 
 ## First-person view
