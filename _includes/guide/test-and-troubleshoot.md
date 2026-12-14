@@ -30,6 +30,10 @@ Use a simple block in a clear level. Try walking, running and sprinting approach
 | Feet pull away or enter the object | Check the Foot IK and Foot clearance rows, the rig's compatibility and the object's actual collision. |
 | Latches or raised corners spoil a climb | Rebuild proxies with the side-shelf and top/ledge height controls. Check the result from each approach. |
 | Overlapping objects offer a ledge inside another object | Select them and use **Cull Covered Traversal Proxies**. |
+| A big rock or cliff is refused, or the press just jumps | Large cliffs often have no shelf deep enough to stand on, or the next ledge is too far in. Build steps with your own rocks or platforms, or add Traversal Proxy Boxes as shelves (see *Big rocks and cliffs* in [Adjust proxies and ledges](#adjust-proxies-and-ledges)). |
+| The pawn sinks into a rough rock, or stands above it | Rebuild with **Fitted Pawn Collision Shape** set to **Convex** (the default), which follows the rock closely. Boxes stand proud of a rough surface. |
+| A scaled-up object has coarse ledges or a missing recess | Select the placed actor and press **Fit proxies to this instance's scale** on its Traversable. |
+| A ledge you removed comes back after Rebuild | Untick **Offers Ledges** (or **Blocks the Pawn** on a convex piece) instead of deleting it. |
 | Proxy buttons unavailable | Stop Play. Use a writable Blueprint and read the button tooltip for inherited-proxy or selection conflicts. |
 | Pose snaps at the end | Keep the montage slot connected to locomotion. Check custom code that stops montages twice, replaces the Animation Blueprint or resets its state. |
 | Chaos Mover: a press far from the obstacle just jumps | A networked Chaos press is refused when the pawn could not brake in time. Press closer. |
@@ -54,3 +58,5 @@ Test each extra on its own and in the combinations you intend to ship, including
 ## Reporting a problem
 
 Include your Unreal version, movement system, pawn and mesh names, the row's message or the Output Log, and the smallest steps that reproduce it. Screenshots help for camera and animation issues. For detailed animation-selection rules, see the [Chooser reference](assets/downloads/chooser-reference.pdf). Keep your project backup until your own gameplay checks are complete.
+
+Support is through the **Execute Games Discord**: [discord.gg/zchWCSCCqf](https://discord.gg/zchWCSCCqf). Post in the Traverse Anywhere support channel with the details above.

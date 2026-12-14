@@ -14,6 +14,7 @@ You do not need to build these pieces by hand when setup can apply them. This is
 | In-air pose while traversing | Prevents flying or airborne movement flags from selecting an unwanted pose during traversal. |
 | Foot clearance against obstacles | Helps keep the legs clear of supported obstacle collision. |
 | GASP level blocks | Adds the Traversable component to recognised Game Animation Sample level-block Blueprints already in your project. |
+| Project settings the character's assets need | Shown when an asset on the pawn asks for project settings, such as a MetaHuman's face. **Fix all** adds the missing rendering settings to `DefaultEngine.ini` (keeping a dated backup) so the face displays properly; restart the editor afterwards. These settings apply to every skeletal mesh in the project. Plugins the assets need, such as RigLogic, are reported, never enabled for you. |
 
 Movement-specific rows appear only for the backend that needs them: physics and startup rows for Chaos Mover, a Network Prediction settings row for Network Prediction Mover, and prerequisite rows for GMC. See [Use Mover](#use-mover) and [GMC setup](#prepare-a-gmc-project).
 

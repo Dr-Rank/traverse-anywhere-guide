@@ -55,6 +55,16 @@ Select the **Traversal First Person Presentation** component on your first-perso
 | Use Reachable Arm IK | Off | Keeps the shoulder and solves planted arms without stretching. |
 | Add Crouch Input If Missing | On | Adds a crouch binding only if your pawn has none. |
 
+The **first-person camera component** also keeps the eye out of other characters. After a tackle, the attacker's head can end up against the victim, and the view would otherwise go inside them.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Keep Clear Of Other Characters | On | Keeps the eye outside other characters' bodies, measured from their bones, so their collision settings do not matter. It never moves the eye into level geometry. |
+| Other Character Clearance Cm | 5 cm | How far outside them the eye stays. |
+| Other Character Push Speed / Return Speed | 900 / 60 cm/s | How fast that push grows and eases back. 0 push speed = at once. |
+| Physical Eye Max Lag Cm | 15 cm | While the head follows the physical body (ragdoll, get-ups, interactions), how far the eye may trail it. |
+| Physical Eye Max Catch Up Speed | 600 cm/s | Limits how fast a held-back eye catches up, so a lunge never jumps the view in one frame. Walls and floors still move the eye at once. |
+
 ## Advanced: physical head follow
 
 The ragdoll, get-up, hit-reaction and interaction extras switch physical head follow on and off for you. If you build your own physical action, the presentation component offers **Set Physical Head Follow Enabled**, **Set Physical Head Follow Reason** (Ragdoll, Get Up, Reaction or Interaction) and **Is Physical Head Following**. A reason only takes effect on the locally controlled pawn of a variant with physical head follow enabled; the function returns false otherwise.

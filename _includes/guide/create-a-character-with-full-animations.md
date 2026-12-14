@@ -70,7 +70,7 @@ Locomotion animations and the Animation Blueprint's supporting choosers, Pose Se
 
 Generated libraries are kept separate per target mesh, skeleton and backend under **Content/TraverseAnywhere/FullAnimation**. The preparation report gives the exact destination. An occupied destination is reported, not overwritten. Closing setup cancels an active preparation and keeps its logs.
 
-**Memory.** Preparation converts all of GASP's roughly 1,070 animations. Its first stage is the largest: about 9 GB for a MetaHuman body, less for a UE5 or UE4 mannequin. The editor stays open beside it, so on a 16 GB machine close other applications before preparing. Preparation's working files (about 3 GB) are deleted once the library is installed; only its reports and logs stay in `Saved/TraverseAnywhere/GaspWorkers`.
+**Memory.** Preparation converts all of GASP's roughly 1,300 animations (with the ragdoll, interaction and slide extras). Its first stage is the largest: about 11.4 GB for a MetaHuman body, with the editor beside it at about 11.5 GB, about 16.4 GB together. A UE5 or UE4 mannequin needs less. We recommend 32 GB of RAM; on a 16 GB machine close every other application before preparing and expect it to be slower while Windows pages to disk. Preparation's working files (about 3 GB) are deleted once the library is installed; only its reports and logs stay in `Saved/TraverseAnywhere/GaspWorkers`.
 
 ## Regenerate a pawn after an update
 

@@ -7,8 +7,6 @@ permalink: /property-reference.html
 
 These are the Traversable component settings. For the everyday workflow, start with [Adjust proxies and ledges](adjust-proxies-and-ledges.html).
 
-
-
 ## Setup
 
 | Property | Default | Meaning |
@@ -58,11 +56,13 @@ These are the Traversable component settings. For the everyday workflow, start w
 | `ProxyHeightTolerance` | `5 cm` | Height spread allowed within one merged box — its top is always the highest cell in it, never an average |
 | `ProxyMaxTopHeightError` | `5 cm` | Caps fitting tolerance against the filtered map. Raised corners remain separate. `0` restores legacy budget fitting |
 | `ProxyMaxLedgeHeightError` | `2.5 cm` | Tighter top inflation limit near exposed footprint edges, including holes, through the top-probe inset plus two cells. Larger interior boxes can use the ordinary top tolerance. `0` disables the extra constraint; legacy top fitting also disables it. Rebuild existing proxies to apply |
-| `ProxyMaxBoxes` | `16` | Preferred budget; retries cannot exceed Max Top Height Error. Accuracy takes priority and an over-budget fit is reported. More than 256 boxes is refused without replacing existing proxies |
+| `ProxyMaxBoxes` | `16` | Preferred budget; retries cannot exceed Max Top Height Error. Accuracy takes priority and an over-budget fit is reported. A fit that needs more than 256 boxes is retried coarser (see *Rough surfaces* in [Adjust proxies and ledges](adjust-proxies-and-ledges.html)); if even the coarsest needs more, nothing is generated and existing proxies stay |
+| `ProxySimplify` | `Accurate` | How many traversal proxies Generate may use: Accurate 256, Balanced 64, Simple 16 (the biggest boxes the shape allows, easiest to adjust by hand). It does not change the fitted pawn collision (see [Adjust proxies and ledges](adjust-proxies-and-ledges.html)) |
+| `ProxyPawnCollisionShape` (Fitted Pawn Collision Shape) | `Convex` | The form of the fitted pawn collision: Convex pieces fitted to the mesh, or flat-topped Boxes that are easier to adjust by hand (see [Adjust proxies and ledges](adjust-proxies-and-ledges.html)). Only with Generate Fitted Pawn Collision |
+| `ProxyFitScale` (Fit Proxies At Scale) | `1, 1, 1` | Generate fits the proxies as if the mesh were this scale, so cells and height errors are real centimetres at that size, then stores them at the mesh's own size. Set it with **Fit proxies to this instance's scale** on a placed actor (see [Adjust proxies and ledges](adjust-proxies-and-ledges.html)) |
+| `bShowLedgePreview` | `true` | While the actor or one of its proxy boxes is selected, draw a green line along every proxy top edge with a drop of 30 cm or more beyond it, live as boxes move (see [Adjust proxies and ledges](adjust-proxies-and-ledges.html)) |
 
 Edited in the Blueprint only (`EditDefaultsOnly`; they do not appear on a placed instance), and read
-from the **class defaults** when you press **Generate proxies**. Saved with the Blueprint like
+from the **class defaults** when you press **Generate proxies** (see [Adjust proxies and ledges](adjust-proxies-and-ledges.html)). Saved with the Blueprint like
 any other property; editor-only data, so they are compiled out of packaged builds.
-
----
 

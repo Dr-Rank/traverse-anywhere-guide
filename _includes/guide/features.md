@@ -10,7 +10,7 @@ Explore the traversal tools and the feature set, then follow the setup route for
 | Styles and traversal | Neutral and Relaxed styles; hurdles, vaults, mantles and climbs; motion warping. |
 | Contact and recovery | Hand goals, foot clearance and blending back to locomotion. |
 | In-between speeds | Debuffs, slow zones and carried weight that cap a gait between its authored speeds keep playing that gait's loops, with play rate and stride warping fitting the feet, on every movement system. |
-| Objects and proxies | One-click object setup, level conversion, fitted surfaces, filters, collision and rebuilding. |
+| Objects and proxies | One-click object setup, level conversion, fitted ledges and convex pawn collision, hand-editable boxes and pieces with a live ledge preview, fitting at a placed scale, filters and rebuilding that keeps your edits. |
 | Movement and multiplayer | **CMC / GMC / Network Prediction Mover / Chaos Mover**, each with native integration. |
 | Optional physical features | Three slide types, ragdoll, knockdown and get-up, death ragdolls, hit reactions and injuries. |
 | Paired interactions | Shove, tackle and takedown with participant coordination. |
