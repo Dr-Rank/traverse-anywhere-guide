@@ -65,3 +65,14 @@ table { overflow-wrap: normal; }
 @media print {
   table { display: table; overflow: visible; }
 }
+
+/* Stack release details so area labels never become a squeezed column. */
+@media screen and (max-width: 900px) {
+ #final-release-scope table, #final-release-scope tbody, #final-release-scope tr, #final-release-scope td { display: block; width: 100%; min-width: 0; max-width: 100%; }
+ #final-release-scope table { overflow: visible; font-size: 14px; }
+ #final-release-scope thead { display: none; }
+ #final-release-scope tbody tr { margin-bottom: 14px; border: 1px solid #cfdae1; border-radius: 6px; overflow: hidden; }
+ #final-release-scope td { padding: 10px 12px; border: 0; overflow-wrap: break-word; }
+ #final-release-scope td:first-child { background: #e2f3f6; color: #007183; font-weight: bold; }
+ #final-release-scope td:last-child { background: #fff; }
+}
