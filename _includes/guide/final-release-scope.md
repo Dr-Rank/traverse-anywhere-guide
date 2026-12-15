@@ -32,6 +32,7 @@ Each backend's extras pass our automated gameplay suites in the editor: slides, 
 | --- | --- |
 | CMC slide body lean | CMC slides are animated, but do not lean the body into the slope the way the Mover slides do. |
 | Per-hand ledge adaptation | Traversal places the body at the ledge height where the ledge was detected; the hands are not adapted one by one. On a ledge that slopes along its length under the hands, the uphill hand sinks in and the downhill hand floats, by about 4 to 5 cm at 10 degrees and 9 cm at 20 degrees. Planned for an update after launch. |
+| CMC under heavy lag | The Character Movement Component smooths other players' characters, but not the server's view of a client or the owning player's own corrections. With high latency and packet loss, a traversal can occasionally end with a brief correction pop, typically a few frames. NP Mover, Chaos Mover and GMC use their own prediction and smoothing. |
 | Mixed-backend paired interactions | Each backend's interactions are tested with two pawns of the same backend. CMC against GMC, or Mover against CMC, is not established. |
 | Very large cliffs | A tall rock is climbed one shelf per press. A cliff without shelves deep enough to stand on is refused; add steps or proxy boxes as shelves ([how](#adjust-proxies-and-ledges)). |
 | Iris replication | Untested and unsupported in version 1.0. Use the engine's standard replication. |
