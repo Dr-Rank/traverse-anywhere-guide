@@ -12,7 +12,7 @@
     "url": "/#choose-your-movement-system"
   },
   {
-    "title": "What's in this build",
+    "title": "What's included",
     "url": "/#final-release-scope"
   },
   {
@@ -114,5 +114,25 @@
   {
     "title": "Test and troubleshoot",
     "url": "/#test-and-troubleshoot"
+  },
+  {
+    "title": "Technical reference: ledges and proxies",
+    "url": "/#technical-reference-ledges"
+  },
+  {
+    "title": "Technical reference: Traversal Action",
+    "url": "/#technical-reference-traversal-action"
+  },
+  {
+    "title": "Technical reference: Mover, packaging and known limits",
+    "url": "/#technical-reference-mover"
+  },
+  {
+    "title": "Technical reference: full animation, first person and GMC",
+    "url": "/#technical-reference-full-animation"
+  },
+  {
+    "title": "Technical reference: GASP extras",
+    "url": "/#technical-reference-gasp-extras"
   }
 ]

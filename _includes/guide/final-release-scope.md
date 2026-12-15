@@ -1,8 +1,8 @@
-**Tester edition · December 2026 · Unreal Engine 5.8**
+**Version 1.0 · December 2026 · Unreal Engine 5.8**
 
-This guide describes the current tester build. Everything below is in that build unless it is marked **Not in this build**. Tell us when something does not match what you see.
+Everything below is included in version 1.0. Its known limits are listed at the end of this page. Tell us when something does not match what you see.
 
-## In this build
+## Included
 
 | Area | What you get |
 | --- | --- |
@@ -15,7 +15,7 @@ This guide describes the current tester build. Everything below is in that build
 | Ragdoll and recovery | Active ragdoll, knockdown, physical and motion-matched get-up, and death ragdolls. |
 | Physical reactions | Physics Control hit reactions without a full knockdown, and injury-dependent strength. |
 | Paired interactions | Shove, tackle and takedown with participant coordination and return of control. |
-| In-between speeds | A gait capped between its authored speeds (a debuff, a slow zone, carried weight) keeps playing that gait's loops, with play rate and stride warping fitting the steps. CMC's full GASP pawn now uses the Relaxed locomotion clips by default; re-run setup for a CMC pawn made with an earlier build to get them. |
+| In-between speeds | A gait capped between its authored speeds (a debuff, a slow zone, carried weight) keeps playing that gait's loops, with play rate and stride warping fitting the steps. CMC's full GASP pawn uses the Relaxed locomotion clips by default. |
 | Your own animations | [Retarget your own Animation Sequences and Montages](#retarget-your-own-animations) onto another supported skeleton with the same corrections the imports use, offline. |
 | First person | An owner-only body, a steady camera that follows the head through traversal, slides, reactions, ragdoll and get-up, configurable look limits, and [Blueprint camera functions](#first-person-camera-blueprint). |
 | Multiplayer | Traversal and the extras replicate for the server, the owning player and remote observers. |
@@ -26,12 +26,17 @@ Each backend's extras pass our automated gameplay suites in the editor: slides, 
 
 **That does not prove your project.** Your own pawn, input, animation, movement settings and gameplay code can behave differently. Back up first, test each feature in your own levels, and report what you find.
 
-## Not in this build
+## Known limits
 
 | Item | Status |
 | --- | --- |
-| CMC slide body lean | CMC slides are animated, but do not yet lean the body into the slope the way the Mover slides do. |
+| CMC slide body lean | CMC slides are animated, but do not lean the body into the slope the way the Mover slides do. |
 | Per-hand ledge adaptation | Traversal places the body at the ledge height where the ledge was detected; the hands are not adapted one by one. On a ledge that slopes along its length under the hands, the uphill hand sinks in and the downhill hand floats, by about 4 to 5 cm at 10 degrees and 9 cm at 20 degrees. Planned for an update after launch. |
 | Mixed-backend paired interactions | Each backend's interactions are tested with two pawns of the same backend. CMC against GMC, or Mover against CMC, is not established. |
+| Very large cliffs | A tall rock is climbed one shelf per press. A cliff without shelves deep enough to stand on is refused; add steps or proxy boxes as shelves ([how](#adjust-proxies-and-ledges)). |
+| Iris replication | Untested and unsupported in version 1.0. Use the engine's standard replication. |
+| Platforms | Tested on Windows (Win64) only. |
+| Mover | Mover and Chaos Mover are experimental in Unreal Engine 5.8. |
+| Custom rigs | Retargeting supports the listed skeletons. Other rigs are not prepared automatically. |
 
 GASP assets come from your own, separately obtained Game Animation Sample project. All animation retargeting is offline.

@@ -22,4 +22,4 @@ The feature pictures on the next pages are illustrations, not exact gameplay fra
 
 **Direct animation on your chosen skeleton:** retargeting happens during asset preparation. The generated setup plays the resulting target-skeleton library directly, without a live cross-skeleton retarget layer. [Read about the setup](#create-a-character-with-full-animations).
 
-See [What's in this build](#final-release-scope) for what this tester build includes. Imports use your separately obtained Unreal Engine 5.8 Game Animation Sample project.
+See [What's included](#final-release-scope) for the full list, and its known limits. Imports use your separately obtained Unreal Engine 5.8 Game Animation Sample project.
