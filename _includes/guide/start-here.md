@@ -18,7 +18,7 @@ Prepare your character, then right-click a static mesh and choose **Make Travers
 
 ## Install
 
-1. Use Unreal Engine **5.8** (tested on 5.8.4) or **5.9**, with its C++ toolchain (Visual Studio 2022). The plugins are source plugins and compile into your project.
+1. Use Unreal Engine **5.8** (tested on 5.8.4) or **5.9** (tested on 5.9.0), with its C++ toolchain (Visual Studio 2022). The plugins are source plugins and compile into your project.
 
 2. Copy the plugins into your project's **Plugins** folder. There are five, all listed under one **Traverse Anywhere** category in **Edit > Plugins**. **Always copy `Traversal` and `TraversalGaspExtras`**, then add the plugin for your movement system:
 
