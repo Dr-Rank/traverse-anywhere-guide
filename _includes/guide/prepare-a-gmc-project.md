@@ -10,7 +10,7 @@
 
 2. Install a compatible [GMCMotion](https://github.com/Dr-Rank/GMCMotion) in your project's Plugins folder. Use the version matching your GASP & Traverse Anywhere release; older versions may lack movement features it needs.
 
-3. Install [GMCAbilitySystem (GMAS), clear-fixes branch](https://github.com/Dr-Rank/DeepWorlds_GMCAbilitySystem/tree/clear-fixes). The integration requires GMAS; using its gameplay abilities in your own game is optional.
+3. Install [GMCAbilitySystem (GMAS), dev branch](https://github.com/DeepWorldsSA/DeepWorlds_GMCAbilitySystem/tree/dev). The integration requires GMAS; using its gameplay abilities in your own game is optional.
 
 4. Copy `Traversal`, `TraversalGaspExtras` and `TraversalGMC` into your Plugins folder. `TraversalGMC` includes the GMC extras. In the download it is in `OptionalPlugins/GMC`, kept apart so that projects without GMC still compile: copy it into your project's **Plugins** folder (`YourProject/Plugins/TraversalGMC`). Unreal only finds plugins inside Plugins, so an `OptionalPlugins` folder in your project is ignored.
 

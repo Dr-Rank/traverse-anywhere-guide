@@ -164,7 +164,7 @@ source-control checkpoint and verify your own game before adopting the changes.
 
 The GMC development route requires a compatible licensed GMC installation plus project-local
 [GMCMotion](https://github.com/Dr-Rank/GMCMotion) and
-[GMCAbilitySystem (GMAS), clear-fixes branch](https://github.com/Dr-Rank/DeepWorlds_GMCAbilitySystem/tree/clear-fixes).
+[GMCAbilitySystem (GMAS), dev branch](https://github.com/DeepWorldsSA/DeepWorlds_GMCAbilitySystem/tree/dev).
 GMAS must be installed; using its gameplay abilities is optional. Keep one copy of each plugin,
 enable the prerequisites and restart after a matching-engine rebuild. The GMC setup panel checks
 the descriptors and enabled/loaded state; missing or conflicting prerequisites block preparation.
