@@ -1,4 +1,4 @@
-**GASP & Traverse Anywhere** brings together character animation, traversal and physical interaction for Unreal Engine 5.8.
+**GASP & Traverse Anywhere** brings together character animation, traversal and physical interaction for Unreal Engine 5.8 and 5.9.
 
 **First or Third Person. Your Choice of Supported Skeleton.**
 
@@ -18,7 +18,7 @@ Prepare your character, then right-click a static mesh and choose **Make Travers
 
 ## Install
 
-1. Use Unreal Engine **5.8** (tested on 5.8.4) with its C++ toolchain (Visual Studio 2022). The plugins are source plugins and compile into your project.
+1. Use Unreal Engine **5.8** (tested on 5.8.4) or **5.9**, with its C++ toolchain (Visual Studio 2022). The plugins are source plugins and compile into your project.
 
 2. Copy the plugins into your project's **Plugins** folder. There are five, all listed under one **Traverse Anywhere** category in **Edit > Plugins**. **Always copy `Traversal` and `TraversalGaspExtras`**, then add the plugin for your movement system:
 
@@ -75,6 +75,8 @@ Prepare your character, then right-click a static mesh and choose **Make Travers
    <div class="notice"><strong>Using NP Mover or Chaos Mover?</strong> Enabling either Traverse Anywhere Mover plugin also enables Epic’s <strong>Mover Examples</strong> plugin. After restarting Unreal, you can find the example base pawns, <code>AnimatedMannyPawn</code> (Network Prediction Mover) and <code>ChaosMannyPawn</code> (Chaos Mover), in <code>/MoverExamples/Pawns</code>. You can add Traverse Anywhere to either one: setup copies it into your project first. See <a href="#use-mover">Use NP Mover or Chaos Mover</a>.</div>
 
 4. For animation imports, have a separately obtained, extracted **Unreal Engine 5.8 Game Animation Sample (GASP)** project on disk. You select its folder as the **GASP project** in setup. You can save it in **Editor Preferences > Plugins > Traverse Anywhere Import**.
+
+   <div class="notice"><strong>On Unreal Engine 5.9?</strong> Install the plugins the same way: from Fab, choose your 5.9 engine with <strong>Install to Engine</strong>, or copy them into your project, where they compile for 5.9 the first time you open it. For imports, use the <strong>Unreal Engine 5.8</strong> Game Animation Sample project, exactly as downloaded. Setup identifies GASP by its project's engine version and checks its files, and a 5.9 editor reads them as they are. Never open or convert that project in 5.9: converting it rewrites its files and setup then refuses it. Setup only reads the folder, so you never need to open it. Mover and Chaos Mover are still experimental in 5.9.</div>
 
 ## Open the setup window
 

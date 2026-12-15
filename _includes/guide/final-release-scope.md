@@ -1,4 +1,4 @@
-**Version 1.0 · December 2026 · Unreal Engine 5.8**
+**Version 1.0 · December 2026 · Unreal Engine 5.8 and 5.9**
 
 Everything below is included in version 1.0. Its known limits are listed at the end of this page. Tell us when something does not match what you see.
 
@@ -36,7 +36,7 @@ Each backend's extras pass our automated gameplay suites in the editor: slides, 
 | Very large cliffs | A tall rock is climbed one shelf per press. A cliff without shelves deep enough to stand on is refused; add steps or proxy boxes as shelves ([how](#adjust-proxies-and-ledges)). |
 | Iris replication | Untested and unsupported in version 1.0. Use the engine's standard replication. |
 | Platforms | Tested on Windows (Win64) only. |
-| Mover | Mover and Chaos Mover are experimental in Unreal Engine 5.8. |
+| Mover | Mover and Chaos Mover are experimental in Unreal Engine 5.8 and 5.9. |
 | Custom rigs | Retargeting supports the listed skeletons. Other rigs are not prepared automatically. |
 
 GASP assets come from your own, separately obtained Game Animation Sample project. All animation retargeting is offline.

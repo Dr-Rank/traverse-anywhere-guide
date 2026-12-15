@@ -6,7 +6,7 @@
 
 ## Install the prerequisites
 
-1. Back up your project. **Purchase and install a compatible licensed GMC version** for Unreal Engine 5.8. Keep one copy of each plugin.
+1. Back up your project. **Purchase and install a compatible licensed GMC version** for your engine (Unreal Engine 5.8 or 5.9). Keep one copy of each plugin.
 
 2. Install a compatible [GMCMotion](https://github.com/Dr-Rank/GMCMotion) in your project's Plugins folder. Use the version matching your GASP & Traverse Anywhere release; older versions may lack movement features it needs.
 
