@@ -14,6 +14,30 @@ Your selected pawn is kept as it is; the variant is a separate child Blueprint.
 
 The variant has an **owner-only first-person body** and a **third-person world mesh** that other players see. The owner body copies the world mesh's evaluated animation before its own view adjustments (Copy Pose rather than shared Leader Pose buffers, so the owner rig can adjust independently) and hides its head. On a MetaHuman the face and the hair, eyebrow and beard grooms are hidden from you as well; other players still see them, and you still see your own clothing. The source pawn and its meshes are preserved.
 
+## Use a different mesh for your own body
+
+By default your first-person body is a copy of the world mesh. To show a different mesh (a character that wears a
+different outfit, or a body made for first person), set **Owner Body Mesh** on the first-person presentation component.
+The pose is copied by bone name, so the mesh needs the world mesh's bone names. A mesh on another skeleton also needs its
+own owner animation, rig and materials. **Configure Owner Body Mesh**, in the editor's Traverse Anywhere first-person
+setup functions, builds all three for a mesh and sets them on a pawn. It works on a child Blueprint as well, and leaves
+the parent unchanged. Leave **Owner Body Mesh** empty to keep showing the world mesh.
+
+## Holding weapons and items (SKG and similar)
+
+A weapon system such as SKG attaches the weapon to the **world mesh's** hand, and places that hand on the weapon. Your
+first-person body copies the world mesh, so the weapon stays in your hands, with one exception: the **owner rig**. The
+owner rig repositions your view's shoulders and head under the camera, so your arms move with them and your hands leave
+the weapon.
+
+For a held weapon, leave **Owner Spine Rig Class** empty on the presentation component. Your body is then an exact
+copy of the world mesh: the grip is exact in every pose, and the steady camera, the 65° look-down limit, the hidden head
+and the head follow through traversal and ragdoll all still work. Keep the owner rig for characters that do not hold
+items.
+
+Actors attached to your pawn (a held weapon and its attachments) never block the first-person eye. An aimed weapon
+sits in front of the eye on purpose; level geometry still keeps the eye out of walls.
+
 ## Camera
 
 A steady camera is created for the local player. It stays steady during ordinary locomotion, and during traversal, airborne motion, landing and crouch it follows the animated head, then returns smoothly. With the extras it also follows the head through **slides, hit reactions, ragdoll and getting up**, and turns the view toward the get-up direction.
@@ -23,6 +47,12 @@ Built-in limits keep a headless body from showing itself: the player cannot look
 **Other characters.** The view never goes inside another player's body: a tackle can end with your head against the other player, and the eye is kept **Other Character Clearance Cm** (5 cm) outside their physics bodies, returning smoothly once they move away. Turn it off with **Keep Clear Of Other Characters** on the first-person camera component.
 
 Existing crouch input is kept; a crouch binding is added only if your pawn has none.
+
+**Your own movement modes.** If your pawn has a mode where the animation moves the head and the body must keep its
+pose, such as a climb your own movement code runs, your first-person backend can report it by overriding
+`FirstPersonFollowsHead()` on `ITraversalFirstPersonPawnInterface`. The view then follows the animated head, as it does
+when airborne, and your body stays aligned with the world mesh. Report it only while the mode lasts, and not as
+airborne as well.
 
 ## First-person action selection
 

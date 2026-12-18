@@ -75,6 +75,10 @@ effects, ending abilities at a knockdown, no interaction while aiming, the GMC m
 protected virtual hooks on the component and implemented by the `TraversalGMCExtras` subclass (a module of the `TraversalGMC` plugin, so GMC users who
 want these extras need nothing more); GMC users already install GMAS and GMCMotion for Traverse Anywhere.
 
+A subclass can also keep a ragdoll moving after it has settled. `ServerUpdateCorpseExtras` (protected, virtual) runs on
+the server on every ragdoll tick, before the pose is streamed. Use it for extra forces such as buoyancy for a body in
+water. Return true while it is still moving the body, so the settle check does not freeze it.
+
 ### Other pieces
 
 - `UTraversalGaspAnimNotify_TriggerRagdoll` - knocks the pawn down from a montage (the shove/tackle/takedown hand-over).
