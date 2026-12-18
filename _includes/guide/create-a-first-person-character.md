@@ -35,6 +35,12 @@ copy of the world mesh: the grip is exact in every pose, and the steady camera, 
 and the head follow through traversal and ragdoll all still work. Keep the owner rig for characters that do not hold
 items.
 
+If you want to keep the owner rig and fix the hands yourself, add a **Traversal Owner Rigged Pose** node (category
+**Traverse Anywhere > First Person**) at the start of your owner body's Animation Blueprint, and put your own nodes,
+such as a weapon system's hand IK, after it. The node gives you your body's pose after Traverse Anywhere's owner rig,
+so your nodes run last and have the final say. Without the node, your owner graph runs first and the owner rig is applied on top of it.
+Leaving the owner rig off is still the simplest way to get an exact grip.
+
 Actors attached to your pawn (a held weapon and its attachments) never block the first-person eye. An aimed weapon
 sits in front of the eye on purpose; level geometry still keeps the eye out of walls.
 
