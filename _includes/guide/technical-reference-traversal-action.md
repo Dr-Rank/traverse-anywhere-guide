@@ -552,6 +552,17 @@ databases (authored at 200/500/700 cm/s, which Traverse Anywhere's CMC gait spee
 A CMC pawn set up with an earlier version keeps its graph: regenerate it (see *Regenerating a pawn after a Traverse Anywhere
 update*) to get the Relaxed databases and stride warping.
 
+**Blend space root motion (Traversal Blend Space Root Motion node).** GASP's pose-match chooser plays the forward walk and run
+loops as slope blend spaces. A blend space played by a blend stack reaches the sample graph with no root motion, and
+Orientation Warping and Steering both work from root motion: below 10 cm/s Orientation Warping aims the legs straight ahead,
+so a strafing character running diagonally forward had its legs facing the capsule and its feet sliding sideways while the
+loop played. Setup puts this node directly after every **Blend Stack Input**. It reads the asset that sample plays and, for a
+blend space, writes the samples' blended root motion for the frame (mirrored with the pose). It writes only when the
+incoming root motion is slower than `FillBelowSpeed` (1 cm/s), so sequences, and any blend space whose root motion already
+arrives, pass through unchanged. Measured: on forward-left and forward-right the warp now holds -45 and +45 degrees while the
+slope loop plays (it faded to 0 before). For a graph set up earlier, regenerate it or add the node by hand, after the Blend
+Stack Input and before Orientation Warping.
+
 **Applying a speed change**
 
 - Change the speed where the backend simulates it, on every machine that simulates the pawn: a Mover pawn's through its input
