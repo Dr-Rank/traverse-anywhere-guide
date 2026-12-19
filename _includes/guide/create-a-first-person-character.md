@@ -59,7 +59,9 @@ it off with **Follow Head While Aiming** on the first-person camera component.
 
 **The camera's look during the frame.** The camera takes the frame's look (the controller's rotation) before your
 character's animation updates, so a weapon system that reads the camera while it animates (SKG measures the camera
-against the head to place the sight) lines the sight up with the view you see, also on slow, uneven mouse moves. This
+against the head to place the sight) lines the sight up with the view you see, also on slow, uneven mouse moves. While the camera follows the head (aiming,
+for example), it also keeps its place on the head at that point, so a capsule that changes height during the frame
+(crouching or standing up) does not pull it away and move the weapon in view. This
 comes from Traverse Anywhere's anim instance class, which every graph that setup builds uses. If your Animation
 Blueprint uses a different parent class, the camera keeps last frame's look until the end of the frame, and a sight
 placed at the camera trails the view by one frame and jitters when you move the mouse slowly; reparent the Animation
