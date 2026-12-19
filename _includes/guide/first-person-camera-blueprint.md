@@ -64,6 +64,12 @@ The **first-person camera component** also keeps the eye out of other characters
 | Other Character Push Speed / Return Speed | 900 / 60 cm/s | How fast that push grows and eases back. 0 push speed = at once. |
 | Physical Eye Max Lag Cm | 15 cm | While the head follows the physical body (ragdoll, get-ups, interactions), how far the eye may trail it. |
 | Physical Eye Max Catch Up Speed | 600 cm/s | Limits how fast a held-back eye catches up, so a lunge never jumps the view in one frame. Walls and floors still move the eye at once. |
+| Follow Head While Aiming | On | While the player aims (your backend's `FirstPersonAiming()`, or **Set First Person Aiming** on the presentation component), the camera follows the head so a sight placed at the camera lines up with the eye. |
+| Aim Head Entry Seconds / Return Seconds | 0.2 / 0.25 s | How quickly the camera moves to the head when aiming starts and back when it stops. |
+| Aim Head Eye Forward Cm | 10 cm | How far in front of the head the eye sits while aiming. Larger values push the weapon forward and stretch the support arm. |
+| Min Eye Lead Over Head Cm | 15 cm | Keeps the eye at least this far in front of the head during ordinary locomotion, so start/stop leans do not sweep the arms through the view. 0 = off. |
+
+The presentation component also offers **Set First Person Aiming** and **Is First Person Aiming** for pawns without a first-person backend.
 
 ## Advanced: physical head follow
 

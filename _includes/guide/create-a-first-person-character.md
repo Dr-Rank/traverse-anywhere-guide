@@ -44,6 +44,19 @@ Leaving the owner rig off is still the simplest way to get an exact grip.
 Actors attached to your pawn (a held weapon and its attachments) never block the first-person eye. An aimed weapon
 sits in front of the eye on purpose; level geometry still keeps the eye out of walls.
 
+**Aiming down sights.** An aiming pose lowers the head to the stock, but the steady camera stays at the standing eye,
+so a system that puts the sight at the camera (SKG does) lifts the weapon beside the head. While the player aims, the
+camera follows the head instead, eased in over **Aim Head Entry Seconds** (0.2 s) and back over **Aim Head Return
+Seconds** (0.25 s), with the eye **Aim Head Eye Forward Cm** (10 cm) in front of the head so the support arm is not
+stretched. Tell Traverse Anywhere when the player aims in either of two ways:
+
+- your first-person backend overrides `FirstPersonAiming()` on `ITraversalFirstPersonPawnInterface` (for SKG, return the
+  shooter component's `IsAiming`), or
+- without a backend, call **Set First Person Aiming** on the presentation component when aiming starts and stops.
+
+Without a weapon system, author the aiming pose with the sight at the head-follow eye and you get the same result. Turn
+it off with **Follow Head While Aiming** on the first-person camera component.
+
 ## Camera
 
 A steady camera is created for the local player. It stays steady during ordinary locomotion, and during traversal, airborne motion, landing and crouch it follows the animated head, then returns smoothly. With the extras it also follows the head through **slides, hit reactions, ragdoll and getting up**, and turns the view toward the get-up direction.
@@ -51,6 +64,10 @@ A steady camera is created for the local player. It stays steady during ordinary
 Built-in limits keep a headless body from showing itself: the player cannot look further down than **65°** below level, and while the head is physically followed the view stays in a window around the head. Your own gameplay can use the same head follow and add its own limits with the [first-person camera functions](#first-person-camera-blueprint), which also lists the settings you can tune.
 
 **Other characters.** The view never goes inside another player's body: a tackle can end with your head against the other player, and the eye is kept **Other Character Clearance Cm** (5 cm) outside their physics bodies, returning smoothly once they move away. Turn it off with **Keep Clear Of Other Characters** on the first-person camera component.
+
+**Starts and stops.** Locomotion starts and stops lean the upper body well forward, which carried the head, and with
+it the arms, past the steady eye. The eye now stays at least **Min Eye Lead Over Head Cm** (15 cm) in front of the head,
+pushing forward only, so held arms do not sweep through the view. Set it to 0 to turn it off.
 
 Existing crouch input is kept; a crouch binding is added only if your pawn has none.
 
