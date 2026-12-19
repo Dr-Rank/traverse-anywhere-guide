@@ -69,6 +69,9 @@ still turn in place, and it filters the fast part of the locomotion lean and bob
 
 Drive its **Alpha** only on the machine that shows the first-person view: **Is Owner View Active** on the first-person
 presentation component is true there and false for every other player's copy, so everyone else keeps the natural motion.
+The same lag shows unarmed and while jumping (looking down mid-turn shows the inside of the arms), so drive Alpha whenever
+the local view is upright, armed or not and in the air, and bind **Smoothing Seconds** to 0 when unarmed or airborne so
+only the turn is held there.
 For the steadiest result also, while the stabiliser is on, lower **Max Rotation Error** (20 degrees works) and the aim
 offset's smoothing time (about 0.01 s), both through bindings. A weapon system's own sway behind a turn (SKG's rotation
 lag) can still push the support hand across the view; use lighter sway settings while aiming.
