@@ -57,6 +57,14 @@ stretched. Tell Traverse Anywhere when the player aims in either of two ways:
 Without a weapon system, author the aiming pose with the sight at the head-follow eye and you get the same result. Turn
 it off with **Follow Head While Aiming** on the first-person camera component.
 
+**The camera's look during the frame.** The camera takes the frame's look (the controller's rotation) before your
+character's animation updates, so a weapon system that reads the camera while it animates (SKG measures the camera
+against the head to place the sight) lines the sight up with the view you see, also on slow, uneven mouse moves. This
+comes from Traverse Anywhere's anim instance class, which every graph that setup builds uses. If your Animation
+Blueprint uses a different parent class, the camera keeps last frame's look until the end of the frame, and a sight
+placed at the camera trails the view by one frame and jitters when you move the mouse slowly; reparent the Animation
+Blueprint to Traverse Anywhere's anim instance class to fix it.
+
 **Fast turns while holding a weapon (Traversal Upper Body Stabilise).** GASP lets the body lag a turn: turn in place
 keeps the root, legs and hips up to 85 degrees behind (**Offset Root Bone**'s **Max Rotation Error**), and the aim offset
 follows a target smoothed over 0.2 s. In third person that looks natural. In first person, while aiming, the chest ends
