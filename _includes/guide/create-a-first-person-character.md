@@ -57,6 +57,22 @@ stretched. Tell Traverse Anywhere when the player aims in either of two ways:
 Without a weapon system, author the aiming pose with the sight at the head-follow eye and you get the same result. Turn
 it off with **Follow Head While Aiming** on the first-person camera component.
 
+**Fast turns while holding a weapon (Traversal Upper Body Stabilise).** GASP lets the body lag a turn: turn in place
+keeps the root, legs and hips up to 85 degrees behind (**Offset Root Bone**'s **Max Rotation Error**), and the aim offset
+follows a target smoothed over 0.2 s. In third person that looks natural. In first person, while aiming, the chest ends
+well behind the view, the head-following camera is dragged back with it and the support arm swings across the view; a
+fast turn toward the support hand shows the inside of the arm. Add the **Traversal Upper Body Stabilise** node
+(**Traverse Anywhere > First Person**) directly after **Offset Root Bone** in the character's Animation Blueprint. It
+turns the spine back by the root's turn-in-place yaw, spread over the spine, so the chest faces the view while the legs
+still turn in place, and it filters the fast part of the locomotion lean and bob out of the chest (**Smoothing Seconds**,
+0.35 s; the turn itself is never filtered).
+
+Drive its **Alpha** only on the machine that shows the first-person view: **Is Owner View Active** on the first-person
+presentation component is true there and false for every other player's copy, so everyone else keeps the natural motion.
+For the steadiest result also, while the stabiliser is on, lower **Max Rotation Error** (20 degrees works) and the aim
+offset's smoothing time (about 0.01 s), both through bindings. A weapon system's own sway behind a turn (SKG's rotation
+lag) can still push the support hand across the view; use lighter sway settings while aiming.
+
 ## Camera
 
 A steady camera is created for the local player. It stays steady during ordinary locomotion, and during traversal, airborne motion, landing and crouch it follows the animated head, then returns smoothly. With the extras it also follows the head through **slides, hit reactions, ragdoll and getting up**, and turns the view toward the get-up direction.
