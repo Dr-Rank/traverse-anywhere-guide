@@ -106,6 +106,14 @@ pose, such as a climb your own movement code runs, your first-person backend can
 when airborne, and your body stays aligned with the world mesh. Report it only while the mode lasts, and not as
 airborne as well.
 
+**Leans and other body poses your code drives.** If your pawn leans, or holds another pose that should move the eye,
+your first-person backend can override `FirstPersonEyeAdjustment()` on `ITraversalFirstPersonPawnInterface`. It returns
+an offset in the pawn's own frame (X forward, Y right, Z up, in cm) and a view roll in degrees (positive tips the right
+side down). The camera adds the offset to the eye, swept against the world so it cannot pass into a wall, and adds the
+roll to the view. It does this before the animation updates, so a weapon system that reads the camera sees the
+adjustment in the same frame. While the eye follows the animated head (aiming, traversal), the offset fades out, because
+the head already carries the pose; the roll stays. Return false when there is nothing to add.
+
 ## First-person action selection
 
 The variant uses its own chooser. Spinning and twisting hurdle and vault rows are left out to keep the first-person view comfortable; climbs keep the **300 cm** ceiling. The third-person chooser is unchanged. If you still see a twisting action in first person, check that the pawn really uses the generated first-person chooser.
