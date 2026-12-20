@@ -71,6 +71,36 @@ The **first-person camera component** also keeps the eye out of other characters
 
 The presentation component also offers **Set First Person Aiming** and **Is First Person Aiming** for pawns without a first-person backend.
 
+## Held item sync
+
+The **Traversal Held Item Sync** component makes other machines' copies of a player hold a weapon where that player
+does. See *Held items in multiplayer* in [Create a first-person character](#create-a-first-person-character).
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Enabled | On | Off: nothing is sent and copies keep their own placement. |
+| Held Item Bone | `ik_hand_gun` | The bone the held item attaches to. |
+| Send Rate Hz | 60 | How often the holder sends per second. |
+| Force Net Update On Change | On | The server replicates each new pose at once, instead of waiting for the pawn's own net update (often 25 Hz or less). |
+| Min Change Cm / Min Change Deg | 0.05 / 0.05 | Smaller changes are not sent. |
+| Receive Smoothing Seconds | 0.02 s | How copies ease between updates. 0 snaps. Easing trails a moving item by about this long, so keep it near the send interval. |
+| Extrapolate Seconds | 0.034 s | Copies carry the item on at its last speed between updates, for at most this long. 0 = off. |
+
+| Function | |
+| --- | --- |
+| **Set Holding Item** | Holder: whether an item is held. Call it on equip and holster. While false, copies do not override. |
+| **Is Holding Item** | Whether an item is held. |
+| **Set Source Mesh** | The mesh the holder reads the bone from. |
+| **Get Held Item Pose** | On a copy: the holder's bone in component space, eased. False on the holder, before the first update, when disabled, and while nothing is held. |
+
+The Traverse Anywhere anim instance reads it for you as **Held Item Sync Pose** and **Held Item Sync Valid**, which feed
+the **Traversal Held Item Sync** node. The node's **Solve Hands** (on by default) re-solves both arms with two-bone IK;
+its arm bones default to the UE5 mannequin's (`upperarm_l`, `lowerarm_l`, `hand_l` and the right side).
+
+For tuning while playing, each setting has a console override. -1 uses the component's value:
+`TA.HeldItemSync.SendRateHz`, `TA.HeldItemSync.SmoothingSeconds`, `TA.HeldItemSync.ExtrapolateSeconds` and
+`TA.HeldItemSync.ForceNetUpdate`.
+
 ## Advanced: physical head follow
 
 The ragdoll, get-up, hit-reaction and interaction extras switch physical head follow on and off for you. If you build your own physical action, the presentation component offers **Set Physical Head Follow Enabled**, **Set Physical Head Follow Reason** (Ragdoll, Get Up, Reaction or Interaction) and **Is Physical Head Following**. A reason only takes effect on the locally controlled pawn of a variant with physical head follow enabled; the function returns false otherwise.

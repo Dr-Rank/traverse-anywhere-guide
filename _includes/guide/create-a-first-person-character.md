@@ -86,6 +86,44 @@ For the steadiest result also, while the stabiliser is on, lower **Max Rotation 
 offset's smoothing time (about 0.01 s), both through bindings. A weapon system's own sway behind a turn (SKG's rotation
 lag) can still push the support hand across the view; use lighter sway settings while aiming.
 
+## Held items in multiplayer
+
+A weapon system such as SKG moves the weapon procedurally on every machine: sway, rotation lag and lining the sight up
+with the camera. Only the player holding it has the camera and the mouse that motion comes from, so other players'
+copies of that player can hold the weapon somewhere else. In a shooter project this was up to 20 cm off while aiming
+down sights and 6° at the hip.
+
+The **Traversal Held Item Sync** component fixes this. The player who holds the item sends where its bone
+(**Held Item Bone**, `ik_hand_gun` by default) sits in their own final pose, and every other machine's copy holds it
+there. It uses plain replication, so it behaves the same on every movement backend (Character, GMC, Network Prediction
+Mover and Chaos Mover) and changes nothing in their netcode. It is visual only: hits still come from your weapon
+system's own shot origin.
+
+To set it up:
+
+1. **The component.** The first-person presentation component adds one on the server when the pawn has none
+   (**Auto Held Item Sync**, on by default). On another pawn, add **Traversal Held Item Sync** yourself.
+2. **The node.** In the world mesh's Animation Blueprint, add **Traversal Held Item Sync** (category
+   **Traverse Anywhere > First Person**) **after** your weapon system and its hand IK. Connect **Pose Valid** to
+   **Held Item Sync Valid** and **Pose** to **Held Item Sync Pose**, both on the Traverse Anywhere anim instance. The
+   node moves the held bone and re-solves both arms so each hand keeps its grip. It does nothing on the holder's own
+   machine, before the first update, and while nothing is held.
+3. **Equip and holster.** Call **Set Holding Item** on the component when the player equips and holsters, so copies
+   stop overriding while the hands are empty. Without a call it reads as holding, and the bone simply follows the hand.
+4. **The source mesh.** The holder reads the bone from the first skeletal mesh that has it and an animation instance,
+   skipping the first-person owner body. The presentation component sets it for you; otherwise call
+   **Set Source Mesh**.
+
+**For SKG:** SKG attaches the weapon at `ik_hand_gun` and places the hands on it, so the defaults fit. Put the node after
+SKG's procedural layer, and call **Set Holding Item** wherever your game equips and holsters a weapon.
+
+Measured in two-player PIE on all four backends, the copy held the bone on average within 0.3 cm of the holder's, with
+rotation under 1° in 95% of frames. Without the sync, the copy's own hand sat 1.4 to 4.3 cm away on average.
+In the shooter project, aiming down sights matched exactly and the hands stayed on the grip. PIE has no network lag;
+with real lag the copy shows the motion a network moment later, as it does all other movement.
+
+The settings are in the [first-person reference](#first-person-camera-blueprint).
+
 ## Camera
 
 A steady camera is created for the local player. It stays steady during ordinary locomotion, and during traversal, airborne motion, landing and crouch it follows the animated head, then returns smoothly. With the extras it also follows the head through **slides, hit reactions, ragdoll and getting up**, and turns the view toward the get-up direction.
