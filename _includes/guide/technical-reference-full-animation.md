@@ -123,9 +123,19 @@ variant** in the setup window. It creates a child pawn and owned animation, choo
 material assets under `/Game/TraverseAnywhere/FirstPerson`. Assign the new pawn to your
 GameMode's **Default Pawn Class**. The selected pawn and its shared source assets are preserved.
 
-**Use Full GASP motion matching** is selected by default and recommended for turn in place.
+**Use Full GASP animation** is selected by default and recommended for turn in place.
 Prepare Full animation setup first and select its generated pawn. Uncheck this option to
 keep an existing traversal animation setup. Generation is disabled during PIE.
+
+The first-person graph runs **state machine locomotion** by default (`TraverseAnywhereLocomotionMode` 1), which turns in
+place on every backend. **Full motion matching** (0) stays selectable with a warning: the first-person actor faces the
+view at once, so the motion-matching query never shows a turn, and with Relaxed databases it never left the idle until
+the stand idle and turn-in-place databases were given GASP's Dense cost biases. `SetFirstPersonLocomotionMode` switches an
+existing graph; `AddTurnInPlaceHoldToAnimationGraph` routes `ShouldTurnInPlace`'s angle test through
+`FirstPersonTurnAngleReached` (50° to start, held to 15° while a turn-in-place database plays);
+`AddRelaxedDirectionsToLocomotionChooser` gives CMC's Relaxed chooser its directional rows. A CMC simulated proxy
+reports its smoothed mesh yaw as its view rotation, so the trajectory motion matching predicts from does not step with
+each network update.
 
 The same pawn contains an owner-only first-person body and a world mesh visible to other
 players. The owner body copies the evaluated world pose before applying its view adjustments;

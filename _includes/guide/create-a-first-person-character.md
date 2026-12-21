@@ -2,13 +2,33 @@
 
 First person works on **CMC, GMC, Network Prediction Mover and Chaos Mover**. Select **First person** on **View and extras** in [guided setup](#use-the-setup-wizard) to create the variant automatically. Use the steps below to create one later from **Advanced tools**.
 
-1. Complete the pawn's traversal setup first. **Full GASP motion matching is recommended**, because it includes responsive turn in place: prepare it, install it, and select its generated pawn.
+1. Complete the pawn's traversal setup first. **Full GASP animation is recommended**, because it includes responsive turn in place: prepare it, install it, and select its generated pawn.
 2. In the setup window's **First-person variant** section, press **Create first-person variant**. Generation is unavailable during Play.
 3. Set the new variant as your GameMode's **Default Pawn Class**, then test your level.
 
 Your selected pawn is kept as it is; the variant is a separate child Blueprint.
 
 **With your own locomotion, turn in place is your responsibility.** The full GASP route includes it. With your own locomotion you implement and manage turning in place yourself.
+
+## Locomotion: state machine or full motion matching
+
+The setup asks how the first-person graph picks its locomotion clips:
+
+- **State machine locomotion (recommended, the default).** GASP's state machine picks each clip with a chooser. It turns
+  in place in first person on every movement system, and strafes and backpedals play their own clips for you and for
+  other players.
+- **Full motion matching.** Motion matching picks every clip. The setup warns you when you choose it: in first person the
+  pawn faces the view at once, so a standing turn shows the body up to 85° behind the view and the planted foot slides
+  more than with the state machine. With the **Dense** locomotion databases it does turn in place; with **Relaxed**
+  databases the setup gives the stand idle and turn-in-place databases GASP's Dense cost biases (+0.1 and −0.2) so that
+  it can.
+
+Switch an existing graph with **Set First Person Locomotion Mode** (an editor Blueprint or Python function). Graphs made
+before these options can be repaired with **Add Turn In Place Hold To Animation Graph**, which keeps a turn going from
+50° down to 15° so other players' copies do not flicker between idle and turn, and, for CMC's Relaxed locomotion,
+**Add Relaxed Directions To Locomotion Chooser**, which makes forward rows pick forward, backward, left or right
+databases by **Movement Direction**, as GASP's own Relaxed chooser does. Without it, strafes and backpedals played
+forward locomotion.
 
 ## Your view and other players' view
 
@@ -151,6 +171,37 @@ side down). The camera adds the offset to the eye, swept against the world so it
 roll to the view. It does this before the animation updates, so a weapon system that reads the camera sees the
 adjustment in the same frame. While the eye follows the animated head (aiming, traversal), the offset fades out, because
 the head already carries the pose; the roll stays. Return false when there is nothing to add.
+
+## Lean
+
+Full GASP pawns lean left and right (**Q** and **E** by default), armed or unarmed, standing or crouched, idle or
+walking, in first and third person. A **Traversal Lean** component is added at runtime to every pawn with a Traversal
+Action component (**Auto Add Lean Component** in Project Settings > Plugins > Traverse Anywhere Lean). Add it to your
+pawn yourself to change its settings.
+
+**Multiplayer.** The lean is predicted on all four movement systems: your machine sends its lean with your moves and the
+server steps the same lean, so the server's copy (its hitboxes) leans with you. Other players see the amount from the
+movement system's own replication.
+
+**The pose.** Setup puts a **Traversal Lean** node in front of foot placement in the generated graphs. It rolls the
+spine about a pivot above the hips, gives part of the roll back through the neck so the head stays nearer level, and
+keeps the feet planted. Unarmed, the arms mostly follow the torso (**Arm Counter Fraction**, 0.3): the arm on the
+dipped shoulder comes in alongside the body and the other sits a little out. 1 keeps the arms hanging straight down,
+which looks drunk on a rolled torso; 0 lets them move with it. Holding an item, the item rides the chest at the hip and
+the head while aiming, and the arms are re-solved onto its grip. Graphs made before the lean get the node with **Add
+Lean To Animation Graph**.
+
+**The camera.** The first-person eye moves and rolls with the lean, swept against walls so it cannot pass into them.
+
+**Settings** (on the component): **Enable Lean**; **Tuning Standing** and **Tuning Crouched** (roll at a full lean, 28°
+standing, pivot and eye heights, the spine's share of the roll, how much of it the head gives back, and the run speed at
+a full lean, ×0.75; walking is never slowed); **Smoothing Time** (0.12 s, about three times this to a full lean);
+**Wall Radius** (12 cm, static geometry only, so the owner and the server agree); **Sprint Cancels Lean**; and the
+input action. The player's **Hold** or **Toggle** choice is saved per player (**Set Lean Mode**).
+
+**Speed is yours.** Multiply your movement speed by **Get Lean Speed Scale** where your movement system simulates it.
+Call **Block Lean** (with a reason) for game states Traverse Anywhere does not know about, such as downed, on the owning
+machine and the server alike.
 
 ## First-person action selection
 
