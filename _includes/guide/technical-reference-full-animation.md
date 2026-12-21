@@ -104,6 +104,30 @@ A MetaHuman that is already one full-body mesh (a baked or combined MetaHuman) c
 Do **not** choose a MetaHuman's body mesh on its own when its clothing is separate: that body is often only the uncovered
 skin (hands and feet), and the pawn would show floating hands and feet.
 
+### Controls and strafing
+
+Every generated pawn (CMC, GMC, NP Mover and Chaos Mover) comes with an `IMC_Movement` and these input actions. Rebind them
+in `IMC_Movement`, or point the pawn's input action properties at your own.
+
+| Action | Keyboard and mouse | Gamepad | How it works |
+|---|---|---|---|
+| Move, Look | WASD, mouse | Left stick, right stick | |
+| Jump (traverses when a traversal is in front) | Space Bar | Face button bottom | Press |
+| Sprint | Left Shift | Left stick click | Hold |
+| Walk | Left Alt | Left shoulder | **Toggle**: each press switches walking on or off |
+| Crouch | Left Ctrl | Face button right | Hold |
+| Strafe | Caps Lock | Right stick click | **Toggle**: each press switches strafing on or off |
+| Aim | Right mouse button | Left trigger | Hold; faces the view while held |
+
+**Strafing** means the pawn faces the view while it moves, as GASP's **Wants To Strafe** does; otherwise it faces the way it
+moves. A pawn starts strafing, as GASP's sample does: **Strafe By Default** in the pawn's class defaults is on. Untick it
+for a pawn that starts facing the way it moves. Blueprints can read and change it with **Get Wants To Strafe**, **Set Wants To Strafe** and
+**Toggle Strafe** on the pawn. Call them on the machine that controls the pawn (the owning player, or the server for AI): the
+choice travels with the pawn's predicted movement. A first-person pawn always strafes, whatever this is set to.
+
+Pawns generated before the Strafe toggle also start strafing and switch Strafe and Walk on each press, but they keep their
+own `IMC_Movement`, so Strafe has no gamepad button until you add one or regenerate the pawn.
+
 ### Regenerating a pawn after a Traverse Anywhere update
 
 Setup never overwrites a library it already installed: an occupied
