@@ -17,18 +17,26 @@ The setup asks how the first-person graph picks its locomotion clips:
 - **State machine locomotion (recommended, the default).** GASP's state machine picks each clip with a chooser. It turns
   in place in first person on every movement system, and strafes and backpedals play their own clips for you and for
   other players.
-- **Full motion matching.** Motion matching picks every clip. The setup warns you when you choose it: in first person the
-  pawn faces the view at once, so a standing turn shows the body up to 85° behind the view and the planted foot slides
-  more than with the state machine. With the **Dense** locomotion databases it does turn in place; with **Relaxed**
-  databases the setup gives the stand idle and turn-in-place databases GASP's Dense cost biases (+0.1 and −0.2) so that
-  it can.
+- **Full motion matching.** Motion matching picks every clip. The state machine is recommended, and the setup warns you
+  when you choose motion matching: in first person the pawn faces the view at once, so the body falls 50–75° behind the
+  view before a turn starts, the planted foot slides more than with the state machine, and on CMC a slow turn can stop
+  with the body still 20–40° off the view. GASP gives only its **Dense** standing idle and turn-in-place databases the cost
+  biases (+0.1 and −0.2) that let motion matching leave the idle for a turn. The full GASP import gives the same biases
+  to every style's standing **and crouched** idle and turn-in-place databases, on every movement system. It also makes
+  the crouched idle rows of the pose search database choosers need **Should Turn In Place** false, as GASP's standing
+  idle rows already do. The first-person graph also leaves the idle that is playing as soon as a turn is due (GASP
+  otherwise keeps it while nothing else changes). Together they let the pawn turn in place standing or crouched.
 
 Switch an existing graph with **Set First Person Locomotion Mode** (an editor Blueprint or Python function). Graphs made
 before these options can be repaired with **Add Turn In Place Hold To Animation Graph**, which keeps a turn going from
-50° down to 15° so other players' copies do not flicker between idle and turn, and, for CMC's Relaxed locomotion,
+50° down to 15° so other players' copies do not flicker between idle and turn, and makes motion matching leave the idle
+when a turn is due; and, for CMC's Relaxed locomotion,
 **Add Relaxed Directions To Locomotion Chooser**, which makes forward rows pick forward, backward, left or right
 databases by **Movement Direction**, as GASP's own Relaxed chooser does. Without it, strafes and backpedals played
-forward locomotion.
+forward locomotion. Libraries and first-person pawns made before the crouched turn worked are brought up to date with
+**Repair Turn In Place In Folder**: pass the folder (for example `/Game/TraverseAnywhere`). It adds the cost biases, sets
+the crouched idle chooser rows and patches every first-person full GASP graph, then lists what it changed. Save
+those assets.
 
 ## Your view and other players' view
 
@@ -196,8 +204,10 @@ Lean To Animation Graph**.
 **Settings** (on the component): **Enable Lean**; **Tuning Standing** and **Tuning Crouched** (roll at a full lean, 28°
 standing, pivot and eye heights, the spine's share of the roll, how much of it the head gives back, and the run speed at
 a full lean, ×0.75; walking is never slowed); **Smoothing Time** (0.12 s, about three times this to a full lean);
-**Wall Radius** (12 cm, static geometry only, so the owner and the server agree); **Sprint Cancels Lean**; and the
-input action. The player's **Hold** or **Toggle** choice is saved per player (**Set Lean Mode**).
+**Wall Radius** (12 cm); **Wall Use Trace Channel** and **Wall Trace Channel** (off by default: only static geometry
+stops a lean, so the owner and the server always agree; on, whatever blocks the channel stops it, such as **Camera** for
+doors, props and other characters, which can stand slightly elsewhere on the server for a moment, so a lean right beside
+a moving one may be corrected); **Sprint Cancels Lean**; and the input action. The player's **Hold** or **Toggle** choice is saved per player (**Set Lean Mode**).
 
 **Speed is yours.** Multiply your movement speed by **Get Lean Speed Scale** where your movement system simulates it.
 Call **Block Lean** (with a reason) for game states Traverse Anywhere does not know about, such as downed, on the owning
