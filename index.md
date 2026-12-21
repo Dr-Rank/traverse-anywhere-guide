@@ -154,58 +154,62 @@ permalink: /
 {% capture chapter %}{% include guide/paired-interactions.md %}{% endcapture %}{{ chapter | markdownify }}
 <div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>30</span></div></section>
 
+<section class="sheet" id="lean" aria-label="Lean"><h2>Lean</h2>
+{% capture chapter %}{% include guide/lean.md %}{% endcapture %}{{ chapter | markdownify }}
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>31</span></div></section>
+
 <section class="sheet" id="create-a-first-person-character" aria-label="Create a first-person character"><h2>Create a first-person character</h2>
 {% capture chapter %}{% include guide/create-a-first-person-character.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>31</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>32</span></div></section>
 
 <section class="sheet" id="first-person-camera-blueprint" aria-label="First-person camera functions"><h2>First-person camera functions</h2>
 {% capture chapter %}{% include guide/first-person-camera-blueprint.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>32</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>33</span></div></section>
 
 <section class="sheet" id="blueprint-reference" aria-label="Blueprint reference"><h2>Blueprint reference</h2>
 {% capture chapter %}{% include guide/blueprint-reference.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>33</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>34</span></div></section>
 
 <section class="sheet" id="make-an-object-traversable" aria-label="Make an object traversable"><h2>Make an object traversable</h2>
 {% capture chapter %}{% include guide/make-an-object-traversable.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>34</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>35</span></div></section>
 
 <section class="sheet" id="adjust-proxies-and-ledges" aria-label="Adjust proxies and ledges"><h2>Adjust proxies and ledges</h2>
 {% capture chapter %}{% include guide/adjust-proxies-and-ledges.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>35</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>36</span></div></section>
 
 <section class="sheet" id="use-mover" aria-label="Use NP Mover or Chaos Mover"><h2>Use NP Mover or Chaos Mover</h2>
 {% capture chapter %}{% include guide/use-mover.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>36</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>37</span></div></section>
 
 <section class="sheet" id="prepare-a-gmc-project" aria-label="Use GMC (paid dependency)"><h2>Use GMC (paid dependency)</h2>
 {% capture chapter %}{% include guide/prepare-a-gmc-project.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>37</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>38</span></div></section>
 
 <section class="sheet" id="retarget-your-own-animations" aria-label="Retarget your own animations"><h2>Retarget your own animations</h2>
 {% capture chapter %}{% include guide/retarget-your-own-animations.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>38</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>39</span></div></section>
 
 <section class="sheet" id="test-and-troubleshoot" aria-label="Test and troubleshoot"><h2>Test and troubleshoot</h2>
 {% capture chapter %}{% include guide/test-and-troubleshoot.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>39</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>40</span></div></section>
 
 <section class="sheet" id="technical-reference-ledges" aria-label="Technical reference: ledges and proxies"><h2>Technical reference: ledges and proxies</h2>
 {% capture chapter %}{% include guide/technical-reference-ledges.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>40</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>41</span></div></section>
 
 <section class="sheet" id="technical-reference-traversal-action" aria-label="Technical reference: Traversal Action"><h2>Technical reference: Traversal Action</h2>
 {% capture chapter %}{% include guide/technical-reference-traversal-action.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>41</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>42</span></div></section>
 
 <section class="sheet" id="technical-reference-mover" aria-label="Technical reference: Mover, packaging and known limits"><h2>Technical reference: Mover, packaging and known limits</h2>
 {% capture chapter %}{% include guide/technical-reference-mover.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>42</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>43</span></div></section>
 
 <section class="sheet" id="technical-reference-full-animation" aria-label="Technical reference: full animation, first person and GMC"><h2>Technical reference: full animation, first person and GMC</h2>
 {% capture chapter %}{% include guide/technical-reference-full-animation.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>43</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>44</span></div></section>
 
 <section class="sheet" id="technical-reference-gasp-extras" aria-label="Technical reference: GASP extras"><h2>Technical reference: GASP extras</h2>
 {% capture chapter %}{% include guide/technical-reference-gasp-extras.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>44</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>45</span></div></section>

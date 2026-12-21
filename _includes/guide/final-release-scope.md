@@ -15,6 +15,7 @@ Everything below is included in version 1.0. Its known limits are listed at the 
 | Ragdoll and recovery | Active ragdoll, knockdown, physical and motion-matched get-up, and death ragdolls. |
 | Physical reactions | Physics Control hit reactions without a full knockdown, and injury-dependent strength. |
 | Paired interactions | Shove, tackle and takedown with participant coordination and return of control. |
+| Lean | Left and right lean (**Q** and **E**) on every pawn, added automatically: standing or crouched, armed or unarmed, first and third person, predicted on all four movement systems so the server's hitboxes lean with you. Walls stop a lean; hold or toggle is each player's choice. [More](#lean). |
 | In-between speeds | A gait capped between its authored speeds (a debuff, a slow zone, carried weight) keeps playing that gait's loops, with play rate and stride warping fitting the steps. CMC's full GASP pawn uses the Relaxed locomotion clips by default. |
 | Your own animations | [Retarget your own Animation Sequences and Montages](#retarget-your-own-animations) onto another supported skeleton with the same corrections the imports use, offline. |
 | First person | An owner-only body, a steady camera that follows the head through traversal, slides, reactions, ragdoll and get-up, configurable look limits, and [Blueprint camera functions](#first-person-camera-blueprint). |
