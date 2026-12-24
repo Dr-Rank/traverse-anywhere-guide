@@ -1,4 +1,47 @@
-const menu=document.getElementById('menu');menu.addEventListener('click',()=>{const open=document.getElementById('sidebar').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});document.getElementById('print').addEventListener('click',()=>window.print());document.querySelectorAll('figure img').forEach(i=>i.loading='lazy');const search=document.getElementById('search'),results=document.getElementById('results');const sections=[...document.querySelectorAll('.sheet')];search.addEventListener('input',()=>{results.replaceChildren();const q=search.value.toLowerCase().trim();if(!q)return;const words=q.split(/\s+/);let found=sections.filter(s=>words.every(w=>s.textContent.toLowerCase().includes(w)));const titleScore=s=>words.filter(w=>(s.getAttribute('aria-label')||'Cover').toLowerCase().includes(w)).length;found.sort((a,b)=>titleScore(b)-titleScore(a));for(const s of found.slice(0,8)){const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.getAttribute('aria-label')||'Cover';results.append(a);}if(!found.length)results.textContent='No matches. Try a shorter search.';});document.querySelectorAll('#sidebar a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=650){document.getElementById('sidebar').classList.remove('open');menu.setAttribute('aria-expanded','false');}}));
+const menu = document.getElementById('menu');
+const sidebar = document.getElementById('sidebar');
+const mobile = window.matchMedia('(max-width: 650px)');
+
+function setContentsOpen(open) {
+  sidebar.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  if (open) sidebar.focus({ preventScroll: true });
+}
+
+menu.addEventListener('click', () => setContentsOpen(!sidebar.classList.contains('open')));
+sidebar.addEventListener('click', event => {
+  if (mobile.matches && event.target.closest('a')) setContentsOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+    setContentsOpen(false);
+    menu.focus({ preventScroll: true });
+  }
+});
+mobile.addEventListener('change', () => setContentsOpen(false));
+
+document.getElementById('print').addEventListener('click', () => window.print());
+document.querySelectorAll('figure img').forEach(image => image.loading = 'lazy');
+
+const search = document.getElementById('search');
+const results = document.getElementById('results');
+const sections = [...document.querySelectorAll('.sheet')];
+search.addEventListener('input', () => {
+  results.replaceChildren();
+  const query = search.value.toLowerCase().trim();
+  if (!query) return;
+  const words = query.split(/\s+/);
+  const found = sections.filter(section => words.every(word => section.textContent.toLowerCase().includes(word)));
+  const titleScore = section => words.filter(word => (section.getAttribute('aria-label') || 'Cover').toLowerCase().includes(word)).length;
+  found.sort((a, b) => titleScore(b) - titleScore(a));
+  for (const section of found.slice(0, 8)) {
+    const link = document.createElement('a');
+    link.href = '#' + section.id;
+    link.textContent = section.getAttribute('aria-label') || 'Cover';
+    results.append(link);
+  }
+  if (!found.length) results.textContent = 'No matches. Try a shorter search.';
+});
 
 // Retain table semantics and expose column headings in each mobile card.
 document.querySelectorAll('main table').forEach(table => {
