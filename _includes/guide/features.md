@@ -15,6 +15,7 @@ Explore the traversal tools and the feature set, then follow the setup route for
 | Optional physical features | Three slide types, ragdoll, knockdown and get-up, death ragdolls, hit reactions and injuries. |
 | Paired interactions | Shove, tackle and takedown with participant coordination. |
 | First-person presentation | An owner-only body, head following through physical motion, configurable look limits and Blueprint camera functions. |
+| Hold a weapon | [Hold and aim](#hold-a-weapon) a rifle or a pistol from one asset per weapon, in first and third person and in multiplayer (optional plugin). |
 | Your own animations | Retarget your own sequences and montages onto another supported skeleton, offline, with finger, hand, knee and vertical-motion corrections. |
 | Inspection and integration | Ledge diagnostics, custom queries, traversal events and a [Blueprint reference](#blueprint-reference). |
 
