@@ -80,8 +80,12 @@
     "url": "/#lean"
   },
   {
-    "title": "Hold and aim a weapon",
+    "title": "Hold, aim and fire a weapon",
     "url": "/#hold-a-weapon"
+  },
+  {
+    "title": "Your own weapon look and animations",
+    "url": "/#weapon-look"
   },
   {
     "title": "Create a first-person character",

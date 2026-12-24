@@ -20,6 +20,12 @@ For a MetaHuman, choose the **Body** Skeletal Mesh from its assembled Blueprint.
 - A **montage** brings the sequences it plays, along with its preview pose and additive reference animations when present. Additive sequences keep their additive settings and use a baked base pose on the target skeleton.
 - The copies, the retargeter and its rigs are **saved**. An existing copy is never overwritten; a run that fails keeps nothing.
 
+## Animations of arms alone
+
+First-person packs often have arms without a body. Select them and retarget them the same way. The hands go where the
+animations' own camera saw them, and the rest of the body takes the target's normal stance. Use the copies in the
+**First Person** slots of a [weapon style](#weapon-look). Arms that already have the mannequin's bone names need no retargeting.
+
 ## Check the result
 
 ![Source (dark, UE5 Manny) and retarget (white, UE4 mannequin) at the same moments](assets/images/retarget-04-compare.webp)

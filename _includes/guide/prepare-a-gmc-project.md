@@ -26,6 +26,9 @@ When you choose **GMC** in the wizard or in Full animation setup, the setup wind
 
 Choose [existing-character setup](#set-up-an-existing-character) to keep your own GMC locomotion, or [full animation setup](#create-a-character-with-full-animations) for a generated GMC pawn with the extras you tick. On GMC pawns using GMAS, the death ragdoll follows the GMAS death state automatically.
 
+Holding a direction in the air steers the pawn but does not make it faster than its run. To let GMC's own air acceleration decide,
+turn off **No Speed Gain In Air** on the movement component (**Traverse Anywhere > Movement**).
+
 {% include guide/gmc-based-movement.md %}
 
 ## Keep your custom pawn safe

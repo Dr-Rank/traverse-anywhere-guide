@@ -1,60 +1,127 @@
-Your character can hold and aim a rifle or a pistol by filling in one asset per weapon. It works in first and third person,
-in multiplayer and on all four movement systems. You need no weapon animations and make no Animation Blueprint changes. It
-covers **holding and aiming only**: firing, ammunition, damage and choosing weapons are your game's.
+Your character can hold, aim, fire and reload weapons by filling in assets, one per weapon. It works in first and third
+person, in multiplayer and on all four movement systems. You need no weapon animations and make no Animation Blueprint
+changes; your own animations can replace the built-in motion [wherever you want](#weapon-look).
 
 The character needs the UE5 mannequin's bone names. This is an optional plugin and it is off by default.
 
-## Try it with the sample weapons
+![The six sample weapons in first and third person](assets/images/weapon-samples.webp)
+
+## Give a pawn weapons
 
 1. Go to **Edit > Plugins**, enable **Traverse Anywhere - Simple Weapon Hold** and restart the editor.
-2. Open the [setup window](#setup-window) for your pawn and click **Apply** on the **Simple weapon hold** row. It adds the
-   **Traversal Weapon Hold** component to the pawn. You can also add the component by hand.
-3. Select the component and set **Starting Weapon** to **WH_SampleRifle** or **WH_SamplePistol**. They are in the plugin's
-   **Samples** folder; turn on **Show Plugin Content** in the Content Browser's settings to see it.
-4. Press Play. To aim, call **Set Aiming** from your aim input: on when pressed, off when released.
+2. In the [setup wizard](#use-the-setup-wizard), tick **Weapons**. With full GASP it also turns on the ragdoll and the hit
+   reactions, which shots need. For a pawn you have already set up, open the [setup window](#setup-window) and click **Apply** on
+   these rows instead:
+
+   | Row | Adds | What for |
+   | --- | --- | --- |
+   | **Simple weapon hold** | **Traversal Weapon Hold** | Holding, aiming, carrying and putting away. |
+   | **Firing and reloading** | **Traversal Weapon Fire** | Shots, hits, ammunition and reloads. Leave it out to fire with a system of your own. |
+   | **Health and damage** | **Traversal Health** | Health, flinching, falling and dying. Leave it out if your game has its own health. |
+
+3. Select the **Traversal Weapon Hold** component and set **Starting Weapon** to one of the samples: **WH_SampleRifle**,
+   **WH_SamplePistol**, **WH_SampleSMG**, **WH_SampleShotgun**, **WH_SampleSniper** or **WH_SampleLauncher**. They are in the
+   plugin's **Samples** folder; turn on **Show Plugin Content** in the Content Browser's settings to see it.
+4. Press Play.
+
+| Action | Keyboard and mouse | Gamepad |
+| --- | --- | --- |
+| Fire | Left mouse button | Right trigger |
+| Aim | Right mouse button | Left trigger |
+| Reload | R | X / Square |
+
+To use your own Input Actions, set them on the **Traversal Weapon Fire** component. To send the input yourself, turn off
+**Add Input** and call **Start Fire**, **Stop Fire**, **Reload** and the hold component's **Set Aiming**.
 
 ## Add your own weapon
 
+A weapon is three assets, and only the first is new for every weapon:
+
+| Asset | Says |
+| --- | --- |
+| **Traversal Weapon Hold Data** | Which mesh, which sockets, which style, which firing. |
+| **Traversal Weapon Style** | How this *kind* of weapon is held and moves. Six come with the plugin; many weapons can share one. |
+| **Traversal Weapon Fire Data** | How it shoots, sounds and reloads. Optional. |
+
 1. Open the weapon's static or skeletal mesh and add these sockets. Turn them all the same way: **X along the barrel,
-   Z up**.
+   Z up**. Only the first and the third are needed to begin with.
 
    | Socket | Where |
    | --- | --- |
    | **Grip_R** | In the pistol grip, where the right hand closes. |
    | **Grip_L** | Under the front, where the left hand holds. Leave it out for a one-handed weapon. |
-   | **Sight** | Where the eye looks through the sight. |
-   | **Muzzle** | Optional: the front end, used to pull the weapon back from walls. |
+   | **Sight** | Where the eye looks through the sight. For a scope: its eyepiece, in the middle. |
+   | **Muzzle** | The front end: where shots leave, and what is kept out of walls. |
+   | **Magazine** | Where the left hand goes to reload. |
+   | **Shell** | Where empty cases fly out. |
+   | **Bolt** | The handle of a bolt. With it the right hand works the weapon between shots; without it the left hand pumps. |
 
-2. In the Content Browser, choose **Add > Miscellaneous > Data Asset** and pick **Traversal Weapon Hold Data**.
-3. Choose the **Type** (Rifle or Pistol) first, because it also fills in good starting positions. Then set your mesh.
+   On a skeletal mesh a socket can sit on a moving part. A left grip on the pump takes the hand along.
+2. In the Content Browser, choose **Add > Miscellaneous > Data Asset** and pick **Traversal Weapon Hold Data**. Set your mesh
+   and a **Style** from the plugin's **Styles** folder: **WS_Rifle**, **WS_Pistol**, **WS_SMG**, **WS_Shotgun**, **WS_Sniper** or
+   **WS_ShoulderLauncher**.
+3. For **Firing**, copy the sample's asset that comes closest (**WF_Sample...**) and change the copy.
 4. Save. A warning names any socket that is missing or turned the wrong way.
 5. Call **Hold Weapon** with the asset, or set it as the **Starting Weapon**.
+6. Click **Tune in Both Views** in the asset to [fit it to the hands](#weapon-look).
 
 Already have a weapon actor? Pass it to **Hold Weapon** as **Weapon Actor**. Its root component's mesh needs the sockets,
 and in multiplayer the actor must replicate.
 
-**Adjust the look** in the asset: **Hip Position** and **Hip Rotation** (first person), **Sight Distance** (how close the
-sight comes while aiming), **Body Hip Position** and **Body Hip Rotation** (what other players see) and **Stow Bone**,
-**Position** and **Rotation** (where it hangs on the body).
+**Scopes.** **Aim Zoom** is how much closer the world looks while aiming: 4 is four times. **Aim Weapon Zoom** is how much
+bigger the weapon itself gets in first person, so a scope's eyepiece can fill the view. Divide the player's look speed by
+**Get Aim Zoom** to keep aiming steady.
 
-**Feel** sets sway, walking bob, recoil and aiming time: **Light**, **Medium**, **Heavy**, or **Custom** for your own
-values. The sample rifle is Medium and the pistol is Light.
+## Firing
 
-## Swap, put away and fire
+Everything is in the **Traversal Weapon Fire Data** asset:
+
+- **Trigger:** single, burst or automatic, and **Rounds Per Minute**. **Cycle Between Shots** is a pump or a bolt.
+- **Shot:** damage, falloff over distance, head shots, **Pellets** for a shotgun, and the push on ragdolls and loose objects.
+- **Spread** at the hip, aiming and moving. **Get Spread** gives the current value for a crosshair.
+- **Recoil** of the view: a random kick, or a **Pattern** that players can learn.
+- **Ammunition:** magazine, spare rounds, reload time. **One Round At A Time** loads shells singly, and firing stops the
+  loading. **Get Ammo**, **Add Spare Rounds** and **On Ammo Changed** are for your HUD and pickups.
+- **Effects:** muzzle flash, tracers, empty cases, smoke, and what a shot leaves behind. **Surface Impacts** gives each
+  physical surface of your project its own.
+- **Sounds:** firing, empty, reloading, pump or bolt, drawing, putting away, cases and bursts. The samples' sounds are simple
+  ones to swap for your own. Leave out those your animations play themselves.
+
+**Rockets, grenades and arrows.** Set **Projectile** to a Blueprint child of **Traversal Weapon Projectile**. Copy
+**BP_WeaponHold_SampleRocket** to begin. It sets the speed, fall, blast and trail. The projectile lands where the sight points,
+up to its **Sight Range**.
+
+**Launchers that are fired once.** Tick **Single Use** in the style's **Handling**. **Reload** then drops the used launcher and draws
+a new one. **WS_ShoulderLauncher** has it on.
+
+**Your game's rules.** Make a Blueprint child of the **Traversal Weapon Fire** component and override **Can Fire** (a menu, a safe
+zone) or **Change Damage** (team mates, armour). **On Hit Confirmed** is for a hit marker, **On Fired** and **On Landed** for effects.
+
+**Damage** goes through Unreal's own damage events, so any actor with **Event Any Damage** or **Event Point Damage** takes it. A
+Game Mode is needed: without one Unreal ignores damage to pawns. **Traversal Health** makes the character flinch, trip and fall into
+[Traverse Anywhere's ragdoll](#ragdoll-and-physical-reactions). Set **When Out** to **Die** or to **Knock Down** (it gets up again),
+and **Respawn Seconds** to bring players back.
+
+## Swap, carry and put away
 
 - **Hold Weapon** with another asset puts the first weapon away, then brings up the new one. **Stop Holding** empties the
   hands. **On Weapon Put Away** tells you when a weapon has left them, so you can hide or drop your own actor.
-- **Play Recoil** is one shot's kick. It is not sent over the network: call it wherever your game shows the shot.
+- **Set Low Ready** carries the weapon low, near friends or in a lobby. Sprinting lowers it by itself, from the hold component's
+  **Sprint Speed**.
+- **Play Action** plays any of the weapon's actions, such as **Inspect** or **Melee**.
 - **Set Hands Busy** puts the weapon away during moves of your own that need both hands, such as a ladder. Call it on
   every machine.
 
-**Multiplayer.** Call **Hold Weapon**, **Stop Holding** and **Set Aiming** on the player's own machine or on the server.
-Everyone else follows, including players who join late.
+## Multiplayer
+
+Call **Hold Weapon**, **Stop Holding**, **Set Aiming**, **Start Fire** and **Reload** on the player's own machine, or on the server
+for an AI. Everyone else follows, including players who join late. The player sees their own shot at once; the server
+checks it, counts the ammunition and does the damage.
 
 ## Traversal, ragdoll and lean
 
 Vaults and hurdles keep the weapon in the right hand while the left hand plants on the obstacle. For moves that need both
-hands (mantles, climbs, ragdoll, getting up) a rifle goes onto the character's back and a pistol onto the hip, and returns by itself. In first
+hands (mantles, climbs, ragdoll, getting up) the weapon goes onto the character's back or hip, and returns by itself. In first
 person it is hidden for that time. Turn off **Hold While Vaulting** to put it away for every traversal.
 
 To free the left hand in an animation of your own, add a curve named **WeaponLeftHandFree** to it: 1 frees the hand, 0
@@ -63,20 +130,10 @@ keeps it on the weapon.
 A [lean](#lean) tips the weapon with the body, and the sight stays centred while aiming. This needs the **Traversal Lean**
 node in the character's graph, which full GASP pawns get at setup.
 
-## Use your own animations
-
-All of these are optional. They must be for the UE5 mannequin's skeleton and not additive.
-
-- **Hold Animation** and **Aim Animation**: how other players see the character hold and aim this weapon. Give both.
-- **Right Fingers** and **Left Fingers**: an animation whose first frame has the fingers as this weapon needs them.
-- **Reloads:** call **Play Hold Animation**. It plays the hands' movement on the held weapon, in first and third person
-  and on every machine, with no montage slot. Animation notifies run on every machine; notify states do not. **On Hold
-  Animation Ended** says whether it finished or was interrupted, for example by a mantle or a weapon swap.
-- **Motion:** make a Blueprint child of **Traversal Weapon Motion** and override **Calculate Weapon Offset** to replace the
-  built-in sway and bob. The input includes what the built-in motion would do, so you can add to it.
-
 ## If something looks wrong
 
 - **Nothing in the hands:** check the asset has a mesh, and that the Output Log has no weapon hold warning.
 - **The weapon points sideways or is upside down:** a socket is turned the wrong way. X goes along the barrel, Z up.
+- **It does not fire:** the asset needs a **Firing** asset and the pawn the **Traversal Weapon Fire** component.
+- **Shots do no damage:** the level needs a Game Mode, and the target something that takes damage, such as **Traversal Health**.
 - **Other players do not see your own weapon actor:** turn on **Replicates** on it.
