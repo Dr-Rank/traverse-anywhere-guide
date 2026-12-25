@@ -2,7 +2,7 @@ Your character can hold, aim, fire and reload weapons by filling in assets, one 
 person, in multiplayer and on all four movement systems. You need no weapon animations and make no Animation Blueprint
 changes; your own animations can replace the built-in motion [wherever you want](#weapon-look).
 
-The character needs the UE5 mannequin's bone names. This is an optional plugin and it is off by default.
+It works with every skeleton Traverse Anywhere supports: the UE5, UE4 and UEFN mannequins, Animan and MetaHumans. A MetaHuman's separate clothing follows, and its sleeves are on the arms in first person. This is an optional plugin and it is off by default.
 
 ![The six sample weapons in first and third person](assets/images/weapon-samples.webp)
 

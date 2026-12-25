@@ -36,7 +36,8 @@ the rest of the body takes the target's normal stance.
 
 Use the copies in the **First Person** slots of a [weapon style](#weapon-look). Seen from outside, their shoulders can look squashed, so
 give other players the pack's third-person animations. If the skeleton has a bone for the weapon, set it as the **Weapon Bone** and the
-weapon sits as the animator placed it. Arms alone that already have the mannequin's bone names need no retargeting.
+weapon sits as the animator placed it. For a pack that uses `ik_hand_gun`, set that name on every character: MetaHumans have no such
+bone, so their copies carry its movement inside the animation. Arms alone that already have the mannequin's bone names need no retargeting.
 
 ### Tested animation packs
 
@@ -44,7 +45,8 @@ weapon sits as the animator placed it. Arms alone that already have the mannequi
 issue. If you have difficulties, post in the Traverse Anywhere support channel on the
 [Execute Games Discord](https://discord.gg/zchWCSCCqf) with the name of the pack and what you see.
 
-**Bonus: calibrated for two Infima Games packs.** The retargeter has also been specifically calibrated and tested with:
+**Bonus: calibrated for two Infima Games packs.** The retargeter has also been specifically calibrated and tested on every supported
+skeleton (the UE5, UE4 and UEFN mannequins, Animan and MetaHumans) with:
 
 - [Tactical FPS Animation Pack - Assault Rifle](https://www.fab.com/listings/1ae386ab-4a40-4a0f-ac17-621e2d9d1028): its first-person animations
 - [Low Poly Shooter Pack](https://www.fab.com/listings/90ba076a-dc9a-4782-9ac8-dc2ed4f06405): all of its first-person animations, for every weapon type and unarmed

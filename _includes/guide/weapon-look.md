@@ -39,7 +39,7 @@ Drop an animation into a slot in the tuning window and look at it at once. Each 
 
 | Animation | Seen by | Made for |
 | --- | --- | --- |
-| **Everyone else's view** (Body) | Other players and a third-person camera | The UE5 mannequin's skeleton, whole body. |
+| **Everyone else's view** (Body) | Other players and a third-person camera | Your character's skeleton, whole body. |
 | **The player's own view** (First Person) | The player, in first person | The whole body, or **arms alone**. |
 | **The weapon's own mesh** (Weapon) | Everyone | The weapon's own skeleton: slide, bolt, magazine. Actions only. |
 
