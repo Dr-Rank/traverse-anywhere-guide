@@ -53,6 +53,8 @@ the parent unchanged. Leave **Owner Body Mesh** empty to keep showing the world 
 
 ## Holding weapons and items (SKG and similar)
 
+<div class="notice dependency"><strong>SKG is a separate paid product, and optional.</strong> <a href="https://www.fab.com/listings/dbed40cd-4529-455a-aab0-b1b353fb0180">SKG Shooter Framework V2</a> by Sneaky Kitty Game Dev is a framework for firearms, attachments, optics and procedural weapon animation, sold on Fab. It is not included with GASP & Traverse Anywhere, and nothing here needs it. This guide uses it as the example of a weapon system you may already own. For weapons without another purchase, see <a href="#hold-a-weapon">Hold a weapon</a>.</div>
+
 A weapon system such as SKG attaches the weapon to the **world mesh's** hand, and places that hand on the weapon. Your
 first-person body copies the world mesh, so the weapon stays in your hands, with one exception: the **owner rig**. The
 owner rig repositions your view's shoulders and head under the camera, so your arms move with them and your hands leave
