@@ -40,14 +40,24 @@ weapon sits as the animator placed it. Arms alone that already have the mannequi
 
 ### Tested animation packs
 
-<div class="notice dependency"><strong>These packs are separate paid products, and optional.</strong> They are made and sold by Infima Games on Fab. They are not included with GASP & Traverse Anywhere, and nothing here needs them.</div>
+**Most packs:** first-person packs that use Epic's normal arms setup (the mannequin's skeleton and bone names) should work without
+issue. If you have difficulties, post in the Traverse Anywhere support channel on the
+[Execute Games Discord](https://discord.gg/zchWCSCCqf) with the name of the pack and what you see.
 
-The retargeting was tested with first-person animations from two packs:
+**Bonus: calibrated for two Infima Games packs.** The retargeter has also been specifically calibrated and tested with:
 
-- [Tactical FPS Animation Pack - Assault Rifle](https://www.fab.com/listings/1ae386ab-4a40-4a0f-ac17-621e2d9d1028)
+- [Tactical FPS Animation Pack - Assault Rifle](https://www.fab.com/listings/1ae386ab-4a40-4a0f-ac17-621e2d9d1028): its first-person animations
 - [Low Poly Shooter Pack](https://www.fab.com/listings/90ba076a-dc9a-4782-9ac8-dc2ed4f06405): all of its first-person animations, for every weapon type and unarmed
 
-If you own either one, add it to your project and retarget its animations as described above.
+<div class="notice dependency"><strong>These packs are separate paid products, and optional.</strong> They are made and sold by Infima Games on Fab. They are not included with GASP & Traverse Anywhere, and nothing here needs them. If you own either one, add it to your project and retarget its animations as described above.</div>
+
+These two needed extra work because their animations are made for the camera, not for a whole body:
+
+- **The shoulders leave the body.** They move wherever the shot needs them, because the player never sees them. An ordinary retarget keeps
+  the shoulders in the body, so the hands miss the weapon and the elbows can flip. Here each arm is placed from the hand back to the shoulder instead.
+- **The view has to match.** The hands and the weapon are placed from the animation's own camera, so sights still line up when you aim.
+- **The arms are a different size.** Low Poly Shooter Pack has its own character, with other arm and hand proportions. The weapon stays
+  exactly where the animator put it, and the hands are fitted to it.
 
 ## Check the result
 
