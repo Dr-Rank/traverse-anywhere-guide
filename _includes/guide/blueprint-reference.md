@@ -63,6 +63,51 @@ Added to pawns created with the ragdoll, hit-reaction or interaction extras.
 
 Your game decides **when** an interaction is allowed (input, targeting, teams, cooldowns). Health, damage and death rules stay yours.
 
+## Strafing: generated pawns
+
+| Function | Where | What it does |
+| --- | --- | --- |
+| **Get Wants To Strafe** | Anywhere | Whether the pawn faces the view while it moves. |
+| **Set Wants To Strafe**, **Toggle Strafe** | The machine that controls the pawn | Changes it. **Strafe By Default** in the pawn's class defaults is how it starts. A first-person pawn always strafes. |
+
+## Lean: Traversal Lean component
+
+| Function | Where | What it does |
+| --- | --- | --- |
+| **Get Lean Amount** | Anywhere | The lean now, from -1 to 1. |
+| **Set Lean Input** (Axis) | Owning client, or server for an AI | Leans without the component's own input action. |
+| **Block Lean** (Reason, Block), **Is Lean Blocked** | Owning client and server alike | Stops leaning during a state of your game, such as downed. |
+| **Get Lean Speed Scale** (Walking) | Anywhere | Multiply your movement speed by it. |
+
+## Weapons and health
+
+These come with the optional [Simple Weapon Hold](#hold-a-weapon) plugin; **Traversal Health** is in the GASP Extras plugin.
+**Owner** means the player's own machine, or the server for an AI.
+
+| Weapon Hold component | Where | What it does |
+| --- | --- | --- |
+| **Hold Weapon** (Weapon, Weapon Actor), **Stop Holding** | Owner | Takes a weapon out, or empties the hands. |
+| **Set Aiming**, **Set Low Ready** | Owner | Aims, or carries the weapon low. |
+| **Play Action**, **Play Hold Animation**, **Stop Hold Animation** | Owner | Plays one of the weapon's actions, or an animation of your own. |
+| **Set Hands Busy** | Every machine | Puts the weapon away during a move of your own. |
+| **Get Held Weapon**, **Is Aiming**, **Get Aim Zoom**, **Get Muzzle** | Anywhere | The current weapon and how it is held. |
+| **On Weapon Put Away**, **On Weapon Dropped**, **On Hold Animation Ended** | Bind on any machine | Events for your own weapon actors and effects. |
+
+| Weapon Fire component | Where | What it does |
+| --- | --- | --- |
+| **Start Fire**, **Stop Fire**, **Reload**, **Cancel Reload** | Owner | The trigger and the reload. |
+| **Get Ammo**, **Get Ammo Of**, **Is Reloading**, **Get Spread** | Owner and server | For your HUD, and to save a weapon's rounds. |
+| **Set Ammo**, **Add Spare Rounds** | Server | Sets the rounds, or adds the ones picked up. |
+| **Can Fire**, **Change Damage** | Override | Your game's rules: when a shot is allowed, and how much it hurts. |
+| **On Ammo Changed**, **On Reload Started**, **On Reload Ended**, **On Out Of Ammo**, **On Hit Confirmed** | Bind on the owner | For your HUD, a hit marker and sounds. |
+| **On Fired**, **On Landed** | Bind on any machine | For effects. |
+
+| Traversal Health component | Where | What it does |
+| --- | --- | --- |
+| **Get Health**, **Is Alive** | Anywhere | The current state. |
+| **Heal** (Amount) | Server | Adds health. It does not bring the dead back. |
+| **On Health Changed**, **On Health Out** | Bind on any machine | For a health bar, and for a death or knockdown. |
+
 ## Networking rules of thumb
 
 - Call **Server** functions from server-side code, such as your damage handling, a server RPC or the GameMode.

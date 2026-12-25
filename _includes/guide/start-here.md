@@ -20,7 +20,7 @@ Prepare your character, then right-click a static mesh and choose **Make Travers
 
 1. Use Unreal Engine **5.8** (tested on 5.8.4) or **5.9** (tested on 5.9.0), with its C++ toolchain (Visual Studio 2022). The plugins are source plugins and compile into your project.
 
-2. Copy the plugins into your project's **Plugins** folder. There are five, all listed under one **Traverse Anywhere** category in **Edit > Plugins**. **Always copy `Traversal` and `TraversalGaspExtras`**, then add the plugin for your movement system:
+2. Copy the plugins into your project's **Plugins** folder. There are six, all listed under one **Traverse Anywhere** category in **Edit > Plugins**. **Always copy `Traversal` and `TraversalGaspExtras`**, then add the plugin for your movement system:
 
    <table class="plugin-table" id="plugin-list" role="table" aria-label="Traverse Anywhere plugins">
      <thead role="rowgroup">
@@ -57,6 +57,12 @@ Prepare your character, then right-click a static mesh and choose **Make Travers
          <td role="cell"><span class="plugin-table-label" aria-hidden="true">When you need it</span>Chaos Mover (with <code>TraversalMover</code>)</td>
        </tr>
        <tr role="row">
+         <th scope="row" role="rowheader"><code>TraversalWeaponHold</code></th>
+         <td role="cell"><span class="plugin-table-label" aria-hidden="true">Name in Edit &gt; Plugins</span>Traverse Anywhere - Simple Weapon Hold</td>
+         <td role="cell"><span class="plugin-table-label" aria-hidden="true">What it adds</span>Weapons held, aimed, fired and reloaded in first and third person, with six samples</td>
+         <td role="cell"><span class="plugin-table-label" aria-hidden="true">When you need it</span><a href="#hold-a-weapon">Weapons</a> (optional, with any movement system)</td>
+       </tr>
+       <tr role="row">
          <th scope="row" role="rowheader"><code>TraversalGMC</code></th>
          <td role="cell"><span class="plugin-table-label" aria-hidden="true">Name in Edit &gt; Plugins</span>Traverse Anywhere - GMC</td>
          <td role="cell"><span class="plugin-table-label" aria-hidden="true">What it adds</span>General Movement Component, including its extras</td>
@@ -65,7 +71,7 @@ Prepare your character, then right-click a static mesh and choose **Make Travers
      </tbody>
    </table>
 
-   **CMC** needs only the first two. **NP Mover** adds `TraversalMover`; **Chaos Mover** adds `TraversalMover` and `TraversalMoverChaos`. Copying the whole download's `Plugins` folder is fine. Keep **one copy** of each plugin. Never leave a second copy elsewhere in the project or in the engine.
+   **CMC** needs only the first two. **NP Mover** adds `TraversalMover`; **Chaos Mover** adds `TraversalMover` and `TraversalMoverChaos`. For weapons, add `TraversalWeaponHold` with any of them. Copying the whole download's `Plugins` folder is fine. Keep **one copy** of each plugin. Never leave a second copy elsewhere in the project or in the engine.
 
    <div class="notice dependency"><strong>Copy the GMC plugin only if your project has GMC.</strong> <code>TraversalGMC</code> (kept in <code>OptionalPlugins/GMC</code> in the download) cannot compile without GMC, GMCMotion and GMAS. A Blueprint-only project compiles <strong>every</strong> plugin in its Plugins folder, enabled or not, so the GMC plugin without GMC stops the whole project building with <em>Could not find definition for module 'GMCMotion'</em>. If your project does have GMC, copy <code>TraversalGMC</code> into the project's <strong>Plugins</strong> folder (<code>YourProject/Plugins/TraversalGMC</code>): Unreal only finds plugins inside Plugins, so an <code>OptionalPlugins</code> folder in your project is ignored.</div>
 
@@ -96,6 +102,8 @@ Open **Tools > GASP & Traverse Anywhere** in the level editor, or press **GASP &
 | Climb objects in my level | [Make an object traversable](#make-an-object-traversable) |
 | Adjust a generated object | [Adjust proxies and ledges](#adjust-proxies-and-ledges) |
 | Add slides, physical reactions or interactions | [Optional GASP features](#optional-gasp-features) |
+| Lean left and right | [Lean](#lean) |
+| Hold, aim and fire weapons | [Hold a weapon](#hold-a-weapon) and [your own weapon look and animations](#weapon-look) |
 | Retarget my own animations | [Retarget your own animations](#retarget-your-own-animations) |
 | Play in first person | [Create a first-person character](#create-a-first-person-character) |
 | Drive the camera, ragdoll or interactions from Blueprint | [First-person camera functions](#first-person-camera-blueprint) and [Blueprint reference](#blueprint-reference) |

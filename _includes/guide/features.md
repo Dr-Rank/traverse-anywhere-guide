@@ -15,8 +15,10 @@ Explore the traversal tools and the feature set, then follow the setup route for
 | Optional physical features | Three slide types, ragdoll, knockdown and get-up, death ragdolls, hit reactions and injuries. |
 | Paired interactions | Shove, tackle and takedown with participant coordination. |
 | First-person presentation | An owner-only body, head following through physical motion, configurable look limits and Blueprint camera functions. |
+| Third-person view | The feet turn with the view when the character stands still, and strafing is on by default and can be [switched in play](#technical-reference-full-animation). While aiming a weapon, the camera moves over the shoulder. |
+| Lean | [Left and right lean](#lean) on **Q** and **E**, predicted in multiplayer on every movement system. |
 | Hold a weapon | [Hold, aim, fire and reload](#hold-a-weapon) weapons from one asset per weapon, in first and third person and in multiplayer, and [tune them or add your own animations](#weapon-look) in a window that shows both views (optional plugin). |
-| Your own animations | Retarget your own sequences and montages onto another supported skeleton, offline, with finger, hand, knee and vertical-motion corrections. |
+| Your own animations | Retarget your own sequences and montages onto another supported skeleton, offline, with finger, hand, knee and vertical-motion corrections. [First-person packs](#retarget-your-own-animations) work too, arms-only ones included. |
 | Inspection and integration | Ledge diagnostics, custom queries, traversal events and a [Blueprint reference](#blueprint-reference). |
 
 The feature pictures on the next pages are illustrations, not exact gameplay frames. Original mesh renders include the blue Animan male. Proxy overlays are hidden in gameplay.

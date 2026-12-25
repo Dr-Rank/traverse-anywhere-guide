@@ -118,6 +118,7 @@ in `IMC_Movement`, or point the pawn's input action properties at your own.
 | Crouch | Left Ctrl | Face button right | Hold |
 | Strafe | Caps Lock | Right stick click | **Toggle**: each press switches strafing on or off |
 | Aim | Right mouse button | Left trigger | Hold; faces the view while held |
+| [Lean](#lean) left, right | Q, E | | Hold, or toggle if the player chooses |
 
 The optional extras add their own, on the keyboard only:
 
