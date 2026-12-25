@@ -35,8 +35,9 @@ when a turn is due; and, for CMC's Relaxed locomotion,
 databases by **Movement Direction**, as GASP's own Relaxed chooser does. Without it, strafes and backpedals played
 forward locomotion. Libraries and first-person pawns made before the crouched turn worked are brought up to date with
 **Repair Turn In Place In Folder**: pass the folder (for example `/Game/TraverseAnywhere`). It adds the cost biases, sets
-the crouched idle chooser rows and patches every first-person full GASP graph, then lists what it changed. Save
-those assets.
+the crouched idle chooser rows and patches every full GASP graph, then lists what it changed. Save those assets. It
+includes the third-person graphs: GASP's Character Movement graph turned in place only while its own aim input was on, and
+now turns whenever the pawn stands still and strafes.
 
 ## Your view and other players' view
 
