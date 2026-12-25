@@ -50,7 +50,8 @@ own movement.
 
 **Animations of arms alone.** Animations from first-person packs can go straight into the First Person slot if their arms have the
 mannequin's bone names. For arms with other names, [retarget them](#retarget-your-own-animations) onto your character first: right-click,
-**Retarget with Traverse Anywhere**. If the hands sit too low or too close, change **Eye Offset** (under the asset's animations, in **Advanced**).
+**Retarget with Traverse Anywhere**. See [First-person animations](#first-person-animations) for how that works and which
+packs are [tested](#tested-animation-packs). If the hands sit too low or too close, change **Eye Offset** (under the asset's animations, in **Advanced**).
 
 **No third-person version?** **Make third-person copy** turns the player's own animation into one for everyone else's view and puts it in the slot.
 It is a starting point: the arms follow the first-person animation, so check it and touch it up in the animation editor.
