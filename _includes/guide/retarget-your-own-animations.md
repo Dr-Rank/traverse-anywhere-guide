@@ -20,11 +20,26 @@ For a MetaHuman, choose the **Body** Skeletal Mesh from its assembled Blueprint.
 - A **montage** brings the sequences it plays, along with its preview pose and additive reference animations when present. Additive sequences keep their additive settings and use a baked base pose on the target skeleton.
 - The copies, the retargeter and its rigs are **saved**. An existing copy is never overwritten; a run that fails keeps nothing.
 
-## Animations of arms alone
+## First-person animations
 
-First-person packs often have arms without a body. Select them and retarget them the same way. The hands go where the
-animations' own camera saw them, and the rest of the body takes the target's normal stance. Use the copies in the
-**First Person** slots of a [weapon style](#weapon-look). Arms that already have the mannequin's bone names need no retargeting.
+First-person packs often move the shoulders to places no real body could put them, because the player only ever sees the arms. Others
+have no body at all. Both work: retarget them the same way. The hands and the weapon go where the animations' own camera saw them, and
+the rest of the body takes the target's normal stance.
+
+**Kind of animation** in the window decides how the copies are made:
+
+| Choice | Use it for |
+| --- | --- |
+| **Automatic** | Almost everything, also a mixed selection. It treats an animation as first-person arms when the skeleton has only arms, the shoulders are out of the body, or the name has **FP** or **FirstPerson** as a word, such as `A_FP_Rifle_Reload`. |
+| **Whole body** | An animation that was taken for arms but should move the whole character. |
+| **First-person arms** | A first-person animation that Automatic did not recognise. |
+
+Use the copies in the **First Person** slots of a [weapon style](#weapon-look). Seen from outside, their shoulders can look squashed, so
+give other players the pack's third-person animations. If the skeleton has a bone for the weapon, set it as the **Weapon Bone** and the
+weapon sits as the animator placed it. Arms alone that already have the mannequin's bone names need no retargeting.
+
+Tested with two packs by Infima Games: **Tactical FPS Animations**, and the assault rifle animations of **Low Poly Shooter Pack**. The packs
+are sold separately and are not part of Traverse Anywhere.
 
 ## Check the result
 
