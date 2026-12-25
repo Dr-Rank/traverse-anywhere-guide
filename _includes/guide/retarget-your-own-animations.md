@@ -38,8 +38,16 @@ Use the copies in the **First Person** slots of a [weapon style](#weapon-look). 
 give other players the pack's third-person animations. If the skeleton has a bone for the weapon, set it as the **Weapon Bone** and the
 weapon sits as the animator placed it. Arms alone that already have the mannequin's bone names need no retargeting.
 
-Tested with two packs by Infima Games: **Tactical FPS Animations**, and the assault rifle animations of **Low Poly Shooter Pack**. The packs
-are sold separately and are not part of Traverse Anywhere.
+### Tested animation packs
+
+<div class="notice dependency"><strong>These packs are separate paid products, and optional.</strong> They are made and sold by Infima Games on Fab. They are not included with GASP & Traverse Anywhere, and nothing here needs them.</div>
+
+The retargeting was tested with first-person animations from two packs:
+
+- [Tactical FPS Animation Pack - Assault Rifle](https://www.fab.com/listings/1ae386ab-4a40-4a0f-ac17-621e2d9d1028)
+- [Low Poly Shooter Pack](https://www.fab.com/listings/90ba076a-dc9a-4782-9ac8-dc2ed4f06405): its assault rifle animations
+
+If you own either one, add it to your project and retarget its animations as described above.
 
 ## Check the result
 
