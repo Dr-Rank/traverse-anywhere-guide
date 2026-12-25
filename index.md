@@ -158,20 +158,20 @@ permalink: /
 {% capture chapter %}{% include guide/lean.md %}{% endcapture %}{{ chapter | markdownify }}
 <div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>31</span></div></section>
 
-<section class="sheet" id="hold-a-weapon" aria-label="Hold, aim and fire a weapon"><h2>Hold, aim and fire a weapon</h2>
-{% capture chapter %}{% include guide/hold-a-weapon.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>32</span></div></section>
-
-<section class="sheet" id="weapon-look" aria-label="Your own weapon look and animations"><h2>Your own weapon look and animations</h2>
-{% capture chapter %}{% include guide/weapon-look.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>33</span></div></section>
-
 <section class="sheet" id="create-a-first-person-character" aria-label="Create a first-person character"><h2>Create a first-person character</h2>
 {% capture chapter %}{% include guide/create-a-first-person-character.md %}{% endcapture %}{{ chapter | markdownify }}
-<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>34</span></div></section>
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>32</span></div></section>
 
 <section class="sheet" id="first-person-camera-blueprint" aria-label="First-person camera functions"><h2>First-person camera functions</h2>
 {% capture chapter %}{% include guide/first-person-camera-blueprint.md %}{% endcapture %}{{ chapter | markdownify }}
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>33</span></div></section>
+
+<section class="sheet" id="hold-a-weapon" aria-label="Hold, aim and fire a weapon"><h2>Hold, aim and fire a weapon</h2>
+{% capture chapter %}{% include guide/hold-a-weapon.md %}{% endcapture %}{{ chapter | markdownify }}
+<div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>34</span></div></section>
+
+<section class="sheet" id="weapon-look" aria-label="Your own weapon look and animations"><h2>Your own weapon look and animations</h2>
+{% capture chapter %}{% include guide/weapon-look.md %}{% endcapture %}{{ chapter | markdownify }}
 <div class="sheet-footer"><span>EXECUTE GAMES / GASP &amp; TRAVERSE ANYWHERE / USER GUIDE · VERSION 1.0</span><span>35</span></div></section>
 
 <section class="sheet" id="blueprint-reference" aria-label="Blueprint reference"><h2>Blueprint reference</h2>

@@ -80,20 +80,20 @@
     "url": "/#lean"
   },
   {
-    "title": "Hold, aim and fire a weapon",
-    "url": "/#hold-a-weapon"
-  },
-  {
-    "title": "Your own weapon look and animations",
-    "url": "/#weapon-look"
-  },
-  {
     "title": "Create a first-person character",
     "url": "/#create-a-first-person-character"
   },
   {
     "title": "First-person camera functions",
     "url": "/#first-person-camera-blueprint"
+  },
+  {
+    "title": "Hold, aim and fire a weapon",
+    "url": "/#hold-a-weapon"
+  },
+  {
+    "title": "Your own weapon look and animations",
+    "url": "/#weapon-look"
   },
   {
     "title": "Blueprint reference",

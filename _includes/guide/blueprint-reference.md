@@ -1,4 +1,4 @@
-These are the Blueprint functions and events you are most likely to connect to your own gameplay. **Server** means the function only works on the server (it is marked *Authority Only* and does nothing on a client). Camera functions are on the previous page: [First-person camera functions](#first-person-camera-blueprint).
+These are the Blueprint functions and events you are most likely to connect to your own gameplay. **Server** means the function only works on the server (it is marked *Authority Only* and does nothing on a client). For camera controls, see [First-person camera functions](#first-person-camera-blueprint).
 
 ## Traversal: Traversal Action component
 
