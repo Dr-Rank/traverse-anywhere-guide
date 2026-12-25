@@ -76,9 +76,6 @@ bigger the weapon itself gets in first person, so a scope's eyepiece can fill th
 Change **Aim Camera Offset** on the Weapon Hold component (closer, right, up), or turn **Aim Over Shoulder** off if your game
 moves the camera itself. The camera must be on a spring arm, as it is on Traverse Anywhere's own pawns.
 
-**Made your pawn before this version?** If a third-person character stands still while the view turns, bring its animations up
-to date with [**Repair Turn In Place In Folder**](#create-a-first-person-character).
-
 ## Firing
 
 Everything is in the **Traversal Weapon Fire Data** asset:

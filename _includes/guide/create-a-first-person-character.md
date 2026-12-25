@@ -27,17 +27,18 @@ The setup asks how the first-person graph picks its locomotion clips:
   idle rows already do. The first-person graph also leaves the idle that is playing as soon as a turn is due (GASP
   otherwise keeps it while nothing else changes). Together they let the pawn turn in place standing or crouched.
 
-Switch an existing graph with **Set First Person Locomotion Mode** (an editor Blueprint or Python function). Graphs made
-before these options can be repaired with **Add Turn In Place Hold To Animation Graph**, which keeps a turn going from
+Switch an existing graph with **Set First Person Locomotion Mode** (an editor Blueprint or Python function). Generated
+graphs need nothing more. For a graph of your own, **Add Turn In Place Hold To Animation Graph** keeps a turn going from
 50° down to 15° so other players' copies do not flicker between idle and turn, and makes motion matching leave the idle
-when a turn is due; and, for CMC's Relaxed locomotion,
-**Add Relaxed Directions To Locomotion Chooser**, which makes forward rows pick forward, backward, left or right
-databases by **Movement Direction**, as GASP's own Relaxed chooser does. Without it, strafes and backpedals played
-forward locomotion. Libraries and first-person pawns made before the crouched turn worked are brought up to date with
+when a turn is due. For CMC's Relaxed locomotion,
+**Add Relaxed Directions To Locomotion Chooser** makes forward rows pick forward, backward, left or right
+databases by **Movement Direction**, as GASP's own Relaxed chooser does. Without it, strafes and backpedals play
+forward locomotion.
+
+If a pawn does not turn in place, for example after you replaced its databases or chooser, run
 **Repair Turn In Place In Folder**: pass the folder (for example `/Game/TraverseAnywhere`). It adds the cost biases, sets
 the crouched idle chooser rows and patches every full GASP graph, then lists what it changed. Save those assets. It
-includes the third-person graphs: GASP's Character Movement graph turned in place only while its own aim input was on, and
-now turns whenever the pawn stands still and strafes.
+includes the third-person graphs, which turn whenever the pawn stands still and strafes.
 
 ## Your view and other players' view
 
@@ -195,4 +196,4 @@ The variant uses its own chooser. Spinning and twisting hurdle and vault rows ar
 
 ## Update old imports and variants
 
-Finger retarget corrections are shared by the traversal and full GASP imports: re-import existing baked animations to receive them. Recreate older first-person variants to receive their mesh-specific fingertip probes and rig changes. Check visible hands, fingers and feet on the mesh you ship; a shared skeleton alone does not prove contact on every mesh.
+Finger retarget corrections are shared by the traversal and full GASP imports. Check visible hands, fingers and feet on the mesh you ship; a shared skeleton alone does not prove contact on every mesh.

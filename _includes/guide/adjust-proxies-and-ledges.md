@@ -83,8 +83,6 @@ The boxes and pieces you see in the Blueprint are for editing. When you save the
 
 Proxies cost nothing per frame: they do not tick or render, and a ledge search tests only the few boxes near it. Measured in a cooked build with 100 copies of a rough corrugated wall (201 ledge boxes and 64 convex pieces), each copy took about 1.8 ms and 0.6 MB to spawn, and the frame time was unchanged.
 
-If you made objects with an earlier version, save their Blueprints again (or press **Rebuild proxies**) before you cook, so the game has their proxies.
-
 ## Objects placed at a different scale
 
 Proxies are fitted at the mesh's own size. A rock placed at 8× would otherwise get boxes and collision eight times coarser, so a recessed lid can vanish or the collision can stand well proud of the surface. Select the placed actor and press **Fit proxies to this instance's scale** in the Traversable's details. It refits the Blueprint for that size, adding more pieces rather than enlarging the same ones. Every instance shares one fit, so for very different sizes of the same mesh use one Blueprint per size. Scale X and Y equally where you can.

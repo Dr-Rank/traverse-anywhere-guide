@@ -67,7 +67,7 @@ These two needed extra work because their animations are made for the camera, no
 
 Hands close up, with the same Mover Example clips: UE5 Manny (left) and the retargets on the UE4 mannequin (middle) and UEFN mannequin (right). Top: the vault's hand plant. Middle: the same plant from the side, which shows each joint's bend. Bottom: idle.
 
-Each finger bends the same way as in the source; none is bent back. While a hand is planted (still on a surface), the fingertips also keep the source's contact: on this vault every UE4 fingertip lands within 0.5 cm of Manny's, where copying the bends alone left the thumb about 2 cm into the surface. A moving hand keeps the copied bends unchanged. Traverse Anywhere's own traversal and full animation imports use the same finger step; animations you imported before this build keep the earlier fingers until you import them again.
+Each finger bends the same way as in the source; none is bent back. While a hand is planted (still on a surface), the fingertips also keep the source's contact: on this vault every UE4 fingertip lands within 0.5 cm of Manny's, where copying the bends alone left the thumb about 2 cm into the surface. A moving hand keeps the copied bends unchanged. Traverse Anywhere's own traversal and full animation imports use the same finger step.
 
 Play the copies on your character before using them in gameplay, especially hands, fingers, knees and feet. Quality depends on the source motion and on how different the two characters' proportions are. Above, the engine's Mover Example vault, crouch and jog on UE5 Manny (dark) and their retargets on the UE4 mannequin (white), at the same moments.
 

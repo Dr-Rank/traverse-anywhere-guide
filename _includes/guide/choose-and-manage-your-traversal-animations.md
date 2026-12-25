@@ -16,7 +16,7 @@ Supported character families include UE5 Manny and Quinn, the UE4 male and femal
 
 If the **Traversal animations** row reports that imported clips need updating, press its **Apply** again. This updates the baked animation assets; changing retarget settings alone does not update clips already imported.
 
-Use the **Chooser** row to update an older generated chooser. The setup asks before changing an edited or different chooser and keeps numbered backups when rebuilding. Read the prompt before replacing your own selection rules.
+Use the **Chooser** row to update the generated chooser. The setup asks before changing an edited or different chooser and keeps numbered backups when rebuilding. Read the prompt before replacing your own selection rules.
 
 ## Adjust the chooser
 

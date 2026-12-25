@@ -17,7 +17,7 @@ spine about a pivot above the hips, gives part of the roll back through the neck
 keeps the feet planted. Unarmed, the arms mostly follow the torso (**Arm Counter Fraction**, 0.3): the arm on the
 dipped shoulder comes in alongside the body and the other sits a little out. 1 keeps the arms hanging straight down,
 which looks drunk on a rolled torso; 0 lets them move with it. Holding an item, the item rides the chest at the hip and
-the head while aiming, and the arms are re-solved onto its grip. Graphs made before the lean get the node with **Add
+the head while aiming, and the arms are re-solved onto its grip. To give a graph of your own the node, use **Add
 Lean To Animation Graph**.
 
 **The camera.** The first-person eye moves and rolls with the lean, swept against walls so it cannot pass into them.
