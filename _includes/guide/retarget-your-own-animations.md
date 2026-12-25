@@ -45,7 +45,7 @@ weapon sits as the animator placed it. Arms alone that already have the mannequi
 The retargeting was tested with first-person animations from two packs:
 
 - [Tactical FPS Animation Pack - Assault Rifle](https://www.fab.com/listings/1ae386ab-4a40-4a0f-ac17-621e2d9d1028)
-- [Low Poly Shooter Pack](https://www.fab.com/listings/90ba076a-dc9a-4782-9ac8-dc2ed4f06405): its assault rifle animations
+- [Low Poly Shooter Pack](https://www.fab.com/listings/90ba076a-dc9a-4782-9ac8-dc2ed4f06405): all of its first-person animations, for every weapon type and unarmed
 
 If you own either one, add it to your project and retarget its animations as described above.
 
