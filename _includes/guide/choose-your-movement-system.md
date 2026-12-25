@@ -9,7 +9,7 @@ GASP & Traverse Anywhere gives **Character Movement (CMC), GMC, Network Predicti
 | **Network Prediction Mover** | A Mover pawn using Network Prediction | The engine's Mover and Network Prediction; `Traversal`, `TraversalGaspExtras` and `TraversalMover`. |
 | **Chaos Mover** | A Mover pawn using Chaos physics | The engine's Mover and Chaos Mover; `Traversal`, `TraversalGaspExtras`, `TraversalMover` and `TraversalMoverChaos`. Setup also applies the physics settings it needs. |
 
-**Network Prediction Mover and Chaos Mover are separate choices.** Their movement, prediction and physics requirements differ, and choosing one does not install the other as a fallback. Mover is still marked experimental by Epic in Unreal Engine 5.8.
+**Network Prediction Mover and Chaos Mover are separate choices.** Their movement, prediction and physics requirements differ, and choosing one does not install the other as a fallback. Mover is still marked experimental by Epic in Unreal Engine 5.8 and 5.9.
 
 ## Same features, native movement underneath
 
