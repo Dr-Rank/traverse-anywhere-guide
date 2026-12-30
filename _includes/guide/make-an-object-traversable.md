@@ -10,6 +10,18 @@
 
 5. Save and play. Approach the object and press jump. Try every side you intend players to use.
 
+## Convert a whole level in one click
+
+Open the level and choose **Tools > Make Level Traversable**. It looks at every placed static mesh and converts those a character could climb:
+
+- it is solid to characters and not moved by physics;
+- its top is 40 to 300 cm above the ground beside it, on at least one side;
+- it is at least 40 cm and at most 50 m long, so gravel, ground pieces and whole buildings are left out.
+
+Placement, attachments, labels, folders, tags and materials are kept, and one **Edit > Undo** reverts the whole level. Instanced static mesh components are included up to 200 instances each. Blueprint actors, foliage, PCG output and unloaded World Partition cells are left alone. The Output Log lists what was left alone and why. Back up your project first: a large level can take several minutes.
+
+From Python: `unreal.TraversalLevelLibrary.make_level_traversable(folder, min_height, max_height)`. An empty folder uses TraverseAnywhere/TraversableObjects.
+
 ## Convert meshes already placed in your level
 
 Right-click a placed static mesh actor in the viewport or the Outliner. The **GASP & Traverse Anywhere** section offers:
