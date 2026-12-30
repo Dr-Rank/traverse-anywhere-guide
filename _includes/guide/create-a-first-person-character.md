@@ -185,6 +185,19 @@ roll to the view. It does this before the animation updates, so a weapon system 
 adjustment in the same frame. While the eye follows the animated head (aiming, traversal), the offset fades out, because
 the head already carries the pose; the roll stays. Return false when there is nothing to add.
 
+To put the eye at a place of your own, such as on the head bone, return that place minus the camera's
+`GetUnadjustedEye()`, both in the pawn's own frame.
+
+**Hands that work on something in the world.** During a revive, a paired move or anything else where the hands must meet
+a fixed place, override `FirstPersonBodyInPlace()` and return true while it lasts. Your body then keeps the pose of the
+world mesh instead of turning with your look, so the hands stay where the animation puts them. The eye stays steady and
+still takes `FirstPersonEyeAdjustment()`. It is false unless you override it.
+
+**A player's field of view setting.** Add it with **Extra Field Of View** (degrees) on the first-person camera component.
+It widens what the player sees and leaves the camera's own **Field Of View** alone, so a weapon framework that zooms by
+that value keeps working. A wide view stretches the arms: **Owner Body Field Of View** draws your body at a fixed field
+of view instead, 90 for example. Then mark whatever the hands hold as **First Person** too, or it is drawn beside them.
+
 ## Lean
 
 First-person pawns lean like every other pawn (**Q** and **E**); the eye moves and rolls with the lean and is kept out

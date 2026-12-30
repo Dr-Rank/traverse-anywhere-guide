@@ -12,6 +12,8 @@ On meshes with shorter arms than GASP's, such as the UE4 female mannequin, the i
 
 **Players** get up by pressing the get-up input once they are still on the floor; **AI pawns** get up by themselves after a short delay. Both are settings on the ragdoll component.
 
+**Staying down.** For a downed state that needs a teammate's help, set **Stay Down** on the ragdoll component on the server before triggering the ragdoll. Every get-up is refused while it is set. Clear it and call **Exit Ragdoll** when the pawn may get up.
+
 ## Hit reactions and injuries
 
 Physical hit reactions work **without a full knockdown**: the hit limb reacts and the pawn keeps control. Hits add up, so enough of them in a short time knock the pawn down. The injury type (Limp, Stunned, Head Face, Head Back, Body Front, Groin) changes how strongly the body follows its animation and how it recovers.

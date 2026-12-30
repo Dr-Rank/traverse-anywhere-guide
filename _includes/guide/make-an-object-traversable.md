@@ -45,6 +45,13 @@ The detailed mesh keeps its appearance. The proxies handle traversal and the paw
 
 If you place the object much bigger or smaller than the mesh, select it in the level and press **Fit proxies to this instance's scale** on its Traversable, so the proxies stay accurate at that size. To adjust the proxies yourself, see [Adjust proxies and ledges](#adjust-proxies-and-ledges).
 
+**Traces that should see the real mesh.** Fitted pawn collision is **World Static** unless you say otherwise. If your bullets or cover checks look for World Static by object type, give it a channel of its own: add an object channel in **Project Settings > Collision**, let your pawn's capsule block it, and name it in `DefaultGame.ini`:
+
+```ini
+[TraverseAnywhere.Collision]
+PawnCollisionObjectChannel=YourChannel
+```
+
 ## Use an existing Blueprint
 
 Open the object's Blueprint and add a **Traversable** component. Its **Traversable Proxy** section offers **Generate proxies** when there is no set yet, or **Rebuild proxies** for an existing set. Use these for hand-assembled Blueprints and when revising an object.

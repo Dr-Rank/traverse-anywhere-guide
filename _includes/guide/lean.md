@@ -33,3 +33,6 @@ a moving one may be corrected); **Sprint Cancels Lean**; and the input action. T
 **Speed is yours.** Multiply your movement speed by **Get Lean Speed Scale** where your movement system simulates it.
 Call **Block Lean** (with a reason) for game states Traverse Anywhere does not know about, such as downed, on the owning
 machine and the server alike.
+
+**AI.** Call **Set Lean Target** on the server with -1 (left) to 1 (right), and 0 to stand upright again. It ignores the
+player's **Hold** or **Toggle** choice.
