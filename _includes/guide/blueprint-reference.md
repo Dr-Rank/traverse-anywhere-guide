@@ -90,6 +90,7 @@ These come with the optional [Simple Weapon Hold](#hold-a-weapon) plugin; **Trav
 | **Set Aiming**, **Set Low Ready** | Owner | Aims, or carries the weapon low. |
 | **Play Action**, **Play Hold Animation**, **Stop Hold Animation** | Owner | Plays one of the weapon's actions, or an animation of your own. |
 | **Set Hands Busy** | Every machine | Puts the weapon away during a move of your own. |
+| **Set Weapon Follows Animation** | Every machine | While true, your animation has the chest and both arms, and the weapon stays in its right hand: for [melee swings of your own](#hold-a-weapon). The curve **WeaponFollowsAnimation** does the same. |
 | **Get Held Weapon**, **Is Aiming**, **Get Aim Zoom**, **Get Muzzle** | Anywhere | The current weapon and how it is held. |
 | **On Weapon Put Away**, **On Weapon Dropped**, **On Hold Animation Ended** | Bind on any machine | Events for your own weapon actors and effects. |
 

@@ -116,6 +116,24 @@ and **Respawn Seconds** to bring players back.
 - **Set Hands Busy** puts the weapon away during moves of your own that need both hands, such as a ladder. Call it on
   every machine.
 
+## Swing the weapon with your own animation
+
+Normally the plugin moves the chest and arms to hold the weapon, on top of whatever the body plays. A melee swing needs the opposite:
+your animation moves the body, and the weapon goes with its right hand. There are two ways to ask for that:
+
+- **A curve, for a montage or animation of your own.** Add a curve named **WeaponFollowsAnimation** to it. At 1 the animation has the
+  chest and both arms, at 0 the weapon is held as usual. Ramp it up over the first 0.1 to 0.2 seconds and down again before the end. It works on every
+  machine that plays the animation.
+- **A Blueprint switch, without editing the animation.** Call **Set Weapon Follows Animation** with true just before you play the
+  montage, and with false on its **On Blend Out** and **On Interrupted**. Call it on every machine.
+
+The fingers stay closed around the grip, and both the player's own view and the body others see follow the swing. The character cannot fire or aim
+meanwhile. A root motion montage puts the weapon away unless it has the curve or the switch is on. Ragdolls, getting up and traversal
+always win.
+
+In first person the player sees only what the swing brings in front of the camera. For a swing made for that view, use the weapon's
+**Melee** slot, which takes a separate first-person animation, and play it with **Play Action**.
+
 ## Multiplayer
 
 Call **Hold Weapon**, **Stop Holding**, **Set Aiming**, **Start Fire** and **Reload** on the player's own machine, or on the server
