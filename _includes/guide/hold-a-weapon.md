@@ -127,6 +127,9 @@ your animation moves the body, and the weapon goes with its right hand. There ar
 - **A Blueprint switch, without editing the animation.** Call **Set Weapon Follows Animation** with true just before you play the
   montage, and with false on its **On Blend Out** and **On Interrupted**. Call it on every machine.
 
+**A bow or a shield, held in the left hand.** Tick **Follow Left Hand** on the weapon's asset, under **Weapon**. During the animation the
+weapon then stays in the left hand and the right hand is free to draw the string. The weapon needs its **Grip_L** socket for this.
+
 The fingers stay closed around the grip, and both the player's own view and the body others see follow the swing. The character cannot fire or aim
 meanwhile. A root motion montage puts the weapon away unless it has the curve or the switch is on. Ragdolls, getting up and traversal
 always win.
